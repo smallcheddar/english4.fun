@@ -1788,7 +1788,7 @@ function sail(el,c,start){
  trip.getBoundingClientRect();
  const s=Math.min(W*.8/r.width,H*.32/r.height);
  flood.style.transform=`scale(${far/10+1})`;fly.style.transform=`translate(${(W-r.width*s)/2}px,${H*.05}px) scale(${s})`;trip.classList.add("on");
- blip(220,880,.35);speak(c.title.replace("’","'"));
+ cancelSpeech();
  if(c.url[0]==="#")timer=setTimeout(()=>{const id=c.url.slice(1);try{history.pushState(null,"",c.url)}catch(e){}openApp(id);from=null;trip.classList.add("off");timer=setTimeout(()=>{const o=document.documentElement;leave();if(now)o.style.overflow="hidden"},300)},calm.matches?0:1150);
  else if(c.url)timer=setTimeout(()=>{location.href=c.url},calm.matches?0:1250);else $("back").focus({preventScroll:true})}
 $("cards").onclick=e=>{const el=e.target.closest(".card");if(!el||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();sail(el,CARDS[el.dataset.i])};
@@ -1946,7 +1946,7 @@ class Game{
   const [r,b]=this.pts||[0,0],t=this.teams?(r===b?"It’s a draw!":(r>b?"Red":"Blue")+" team wins!"):["","Good try!","Well done!","Fantastic!"][st];
   const d=document.createElement("div");d.className="end";d.innerHTML=`<h3 class="fat">${t}</h3>${this.teams?"":`<div class="stars" role="img" aria-label="${st} stars">${[1,2,3].map(i=>STAR(i<=st)).join("")}</div>`}<div class="row"><button class="btn dark" id="again">Play again</button><button class="btn" id="home">Back to activities</button></div><svg class="ph" viewBox="60 60 580 330" aria-hidden="true"><use href="#phil"/></svg>`;
   d.querySelectorAll(".stars svg").forEach((s,i)=>s.style.animationDelay=.2+i*.25+"s");
-  stg.appendChild(d);[0,300,600].forEach(m=>this.later(()=>burst(d.querySelector("h3"),20),250+m));[0,2,4,7].forEach((k,i)=>this.later(()=>note(FQ[k],.5,.22),200+i*140));this.later(()=>this.say(t.replace("’","'")),900);
+  stg.appendChild(d);[0,300,600].forEach(m=>this.later(()=>burst(d.querySelector("h3"),20),250+m));[0,2,4,7].forEach((k,i)=>this.later(()=>note(FQ[k],.5,.22),200+i*140));
   d.querySelector("#again").onclick=()=>{blip();if(this.o)this.begin(this.o,this.go);else openApp(this.id)};d.querySelector("#home").onclick=closeApp;d.querySelector("#again").focus({preventScroll:true})}
 }
 const others=()=>[document.querySelector("header.hero"),$("pool"),document.querySelector("footer")];
@@ -2745,31 +2745,31 @@ APPS["word-pop"]=g=>g.begin({en:"Listen and pop the right bubble.",tr:"Kelimeyi 
   if(!bag.length)mix(words).forEach(w=>bag.push(w));const w=bag.pop(),set=mix([w].concat(mix(words.filter(x=>x!==w)).slice(0,5)));let miss=0,over=false;
   g.html(ask(`Find the ${w}!`)+`<div class="sky"></div>`);const sky=g.$(".sky"),q=()=>g.say(`Find the ${w}!`);g.$("#ask").onclick=q;g.later(q,250);
   let W,H,d,L,col;const bs=set.map((x,i)=>{const b=document.createElement("button");b.className="wb";b.setAttribute("aria-label","Bubble "+(i+1));b.innerHTML=svg(x)+`<u>${x}</u>`;sky.appendChild(b);
-   b.onclick=()=>{if(over)return;if(x===w){over=true;b.classList.add("gone");burst(b,18);blip();yay();g.say(`Yes! ${w}!`);g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),1700)}else{miss++;oops();b.classList.add("told");redo(b.firstChild,"wob",400);g.say(thisIs(x));g.later(()=>b.classList.remove("told"),1500)}};return b});
+   b.onclick=()=>{if(over)return;if(x===w){over=true;b.classList.add("gone");burst(b,18);blip();yay();g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),1700)}else{miss++;oops();b.classList.add("told");redo(b.firstChild,"wob",400);g.later(()=>b.classList.remove("told"),1500)}};return b});
   g.size=()=>{W=sky.clientWidth;H=sky.clientHeight;d=Math.min(W*.29,H*.42,230);L=Math.max(3,Math.min(6,Math.floor(W/(d*1.08))));col=Math.ceil(6/L);bs.forEach(b=>{b.style.width=b.style.height=d+"px"})};g.size();
   const span=()=>Math.max(H+d,col*d*1.12),sp=(26+g.log.length*5);let y=0,last=performance.now();cancelAnimationFrame(raf);
   const tick=t=>{if(!g.live||!sky.isConnected)return;const dt=Math.min(60,t-last)/1000;last=t;if(!calm.matches&&!over)y+=dt*sp*Math.max(1,H/480);
    bs.forEach((b,i)=>{const l=i%L,r=Math.floor(i/L),S=span(),n=l<6%L||6%L===0?col:Math.max(1,col-1);let p=((H-d)*(.15+.7*((l*.37)%1))+d+r*S/col-y)%S;if(p<0)p+=S;const yy=calm.matches?(H-d)*(col>1?r/(col-1):.4):p-d,x=(l+.5)*W/L-d/2+(calm.matches?0:Math.sin(t/900+i*2)*W*.008);b.style.transform=`translate(${x}px,${yy}px)`});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
  round()});
 
-APPS["sock-match"]=g=>g.begin({en:"Find the word and its picture.",tr:"Kelime ile resmini eşleştir.",levels:Object.keys(TOPICS),teams:true},lv=>{
+APPS["sock-match"]=g=>g.begin({en:"Find the word and its picture.",tr:"Kelime ile resmini eşleştir. Dinlemek için açık karta tekrar dokun.",levels:Object.keys(TOPICS),teams:true},lv=>{
  const ws=mix(TOPICS[Object.keys(TOPICS)[lv]].filter(w=>w.length<9)).slice(0,6),deck=mix(ws.map(w=>({w,p:1})).concat(ws.map(w=>({w,p:0})))),S=["#FF5A4E","#4C6EF5","#1B9C63"];let open=[],miss=0,left=6,busy=false;
  if(g.teams)g.rounds(0);else sc.innerHTML="";
  g.html(`<div class="line">${deck.map((c,i)=>`<button class="peg" data-i="${i}" style="--s:${S[i%3]}" aria-label="Sock ${i+1}"><svg class="b" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h22v28q0 6 6 9 14 5 12 14-3 8-14 5L26 53q-7-3-7-12z" fill="#fff"/><path d="M20 14h22M20 24h22" stroke="${S[i%3]}" stroke-width="5"/></svg><span class="f">${c.p?svg(c.w):esc(c.w)}</span></button>`).join("")}</div>`);
  const line=g.$(".line");g.size=()=>{const wide=stg.clientWidth>stg.clientHeight;line.style.gridTemplateColumns=`repeat(${wide?4:3},minmax(0,1fr))`;line.style.gridTemplateRows=`repeat(${wide?3:4},minmax(0,1fr))`;line.style.paddingTop=".6rem"};g.size();
  const flip=(b,on)=>{b.classList.add("turn");setTimeout(()=>{b.classList.toggle("open",on);b.classList.remove("turn");b.setAttribute("aria-label",on?deck[b.dataset.i].w+(deck[b.dataset.i].p?" picture":""):"Sock "+(+b.dataset.i+1))},160)};
- g.$$(".peg").forEach(b=>b.onclick=()=>{if(busy||b.classList.contains("open")||open.includes(b))return;const c=deck[b.dataset.i];blip(400,620,.06);flip(b,true);g.say(c.w);open.push(b);if(open.length<2)return;busy=true;
+ g.$$(".peg").forEach(b=>b.onclick=()=>{if(busy)return;const c=deck[b.dataset.i];if(b.classList.contains("open")||open.includes(b)){g.say(c.w);return}blip(400,620,.06);flip(b,true);open.push(b);if(open.length<2)return;busy=true;
   const [x,y]=open;if(deck[x.dataset.i].w===c.w){g.later(()=>{x.classList.add("done");y.classList.add("done");burst(x);burst(y);yay();if(g.teams){g.pts[g.turn]++;g.draw()}open=[];busy=false;if(!--left)g.later(()=>g.finish(miss<6?3:miss<12?2:1),1100)},480)}
   else{miss++;g.later(()=>{flip(x,false);flip(y,false);open=[];busy=false;if(g.teams){g.turn^=1;g.draw()}},1300)}})});
 
-APPS["spelling-train"]=g=>g.begin({en:"Put the letters in the wagons.",tr:"Harflere sırayla dokun, kelimeyi yaz.",levels:["Short words","Long words"],teams:true},lv=>{
+APPS["spelling-train"]=g=>g.begin({en:"Put the letters in the wagons.",tr:"Kelimeyi dinlemek için resme dokun. Harfleri sırala.",levels:["Short words","Long words"],teams:true},lv=>{
  const all=[].concat(...Object.values(TOPICS)).filter(w=>/^[a-z]+$/.test(w)&&(lv?w.length>4:w.length<5)),bag=mix(all).slice(0,7);g.rounds(7);
  const round=()=>{const w=bag.pop();let k=0,miss=0;const extra=lv?[]:mix("aeioumstrn".split("").filter(c=>!w.includes(c))).slice(0,2);let ls=mix(w.split("").concat(extra));
   g.html(`<button class="pbub" id="p" aria-label="Listen: ${w}">${svg(w)}</button><div class="trn in">${w.split("").map(()=>`<div class="wag"><b></b></div>`).join("")}<svg class="eng" viewBox="146 24 94 128" aria-hidden="true"><path d="M148 60h30v-8h-6V38h30v14h-6v14q26 4 26 34v28h-74z" fill="#FF5A4E"/><path d="M146 40h32v88h-32z" fill="#DB3B3B"/><path d="M144 30h40v13h-40z" fill="${I}"/><path d="M151 54h20v24h-20z" fill="#DDF3FF"/><circle cx="222" cy="98" r="8" fill="#FFC62B"/>${wheel(164,134,16)}${wheel(194,139)}${wheel(216,139)}</svg></div><div class="tiles">${ls.map(c=>`<button class="tile">${c}</button>`).join("")}</div>`);
   const tr=g.$(".trn");g.size=()=>tr.style.setProperty("--g",Math.min((stg.clientWidth*.93)/(w.length*1.1+1.8),stg.clientHeight*.19,110)+"px");g.size();
-  const q=()=>g.say(w);g.$("#p").onclick=q;g.later(q,600);
+  const q=()=>g.say(w);g.$("#p").onclick=q;
   g.$$(".tile").forEach(b=>b.onclick=()=>{if(k>=w.length)return;if(b.textContent===w[k]){const c=g.$$(".wag")[k];c.classList.add("ok");c.firstChild.textContent=w[k];burst(c,8);b.disabled=true;note(FQ[Math.min(k,7)],.3);k++;
-   if(k===w.length){g.mark(!miss);g.later(()=>g.say(w),250);g.later(()=>{toot();tr.classList.remove("in");tr.classList.add("out")},1200);g.later(()=>bag.length?round():g.finish(),2300)}}else{miss++;oops();redo(b,"wob",400)}})};
+   if(k===w.length){g.mark(!miss);g.later(()=>{toot();tr.classList.remove("in");tr.classList.add("out")},1200);g.later(()=>bag.length?round():g.finish(),2300)}}else{miss++;oops();redo(b,"wob",400)}})};
  round()});
 
 APPS["can-it-fly"]=g=>g.begin({en:"Can it? Say yes or no!",tr:"Yapabilir mi, yapamaz mı?",teams:true},()=>{
@@ -2777,8 +2777,8 @@ APPS["can-it-fly"]=g=>g.begin({en:"Can it? Say yes or no!",tr:"Yapabilir mi, yap
  const pickQ=l=>{let q=l.find(x=>!used[x[0]])||l[0];l.splice(l.indexOf(q),1);used[q[0]]=1;return q},qs=mix([0,0,0,0,0].map(()=>pickQ(yes)).concat([0,0,0,0,0].map(()=>pickQ(no))));g.rounds(10);
  const round=()=>{const [w,v,ok]=qs[g.log.length],t=`Can ${a_an(w)} ${v}?`,cls=v.split(" ")[0];let done=false;
   g.html(ask(t)+`<div class="actor">${svg(w)}</div><h3 id="ans" style="min-height:1.1em"></h3><div class="row yn"><button class="btn yes">Yes, it can!</button><button class="btn no">No, it can’t!</button></div>`);
-  const q=()=>g.say(t);g.$("#ask").onclick=q;g.later(q,250);
-  const go=(a,b)=>{if(done)return;done=true;const good=a===!!ok;g.$(ok?".no":".yes").classList.add("dim");good?(yay(),burst(b,18)):oops();if(!good)redo(b,"wob",400);const s=ok?`Yes, it can ${v}!`:`No, it can’t ${v}!`;g.$("#ans").textContent=s;g.$(".actor").classList.add(ok?cls:"cant");g.later(()=>g.say(s.replace("’","'")),350);g.mark(good);g.later(()=>g.log.length<10?round():g.finish(),2700)};
+  const q=()=>g.say(t);g.$("#ask").onclick=q;
+  const go=(a,b)=>{if(done)return;done=true;const good=a===!!ok;g.$(ok?".no":".yes").classList.add("dim");good?(yay(),burst(b,18)):oops();if(!good)redo(b,"wob",400);const s=ok?`Yes, it can ${v}!`:`No, it can’t ${v}!`;g.$("#ans").textContent=s;g.$(".actor").classList.add(ok?cls:"cant");g.mark(good);g.later(()=>g.log.length<10?round():g.finish(),2700)};
   g.$(".yes").onclick=e=>go(true,e.currentTarget);g.$(".no").onclick=e=>go(false,e.currentTarget)};round()});
 
 const NUM=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];
@@ -2789,10 +2789,10 @@ APPS["fox-time"]=g=>g.begin({en:"Tell the time and catch the fox!",tr:"Doğru sa
  const round=()=>{let h,m,t;do{if(!hrs.length)hrs=mix([1,2,3,4,5,6,7,8,9,10,11,12]);h=lv?1+Math.floor(Math.random()*12):hrs.pop();m=ms[Math.floor(Math.random()*ms.length)];t=timeText(h,m)}while(t===prev);prev=t;
   const alt=mix(!lv?[...new Set([h%12+1,(h+10)%12+1,12,(h+1)%12+1])].filter(x=>x!==h).map(x=>timeText(x,0)):[timeText(h,ms.find(x=>x!==m)),timeText(h%12+1,m),timeText((h+10)%12+1,m),timeText(h%12+1,ms.find(x=>x!==m))].filter(x=>x!==t)).slice(0,2),o=mix([t].concat(alt)).map(x=>({t:x}));
   g.html(ask("What time is it, Fox?")+foxClock(h,m)+`<div class="opts"></div><div class="path">${svg("elephant","me")}${svg("fox","fx")}</div>`);
-  const q=()=>g.say("What time is it, Fox?");g.$("#ask").onclick=q;if(!g.log.length)g.later(q,250);
+  const q=()=>g.say("What time is it, Fox?");g.$("#ask").onclick=q;
   const me=g.$(".me"),place=()=>me.style.left=pos/GOAL*84+"%";me.style.left=Math.max(0,g.was===undefined?pos:g.was)/GOAL*84+"%";g.was=pos;me.getBoundingClientRect();place();
   let slip=false;choose.miss=()=>{miss++;if(slip)return;slip=true;pos=Math.max(0,pos-1);place();g.was=pos};
-  choose(g,g.$(".opts"),o,t,()=>{g.log.push(1);pos++;place();g.was=pos;g.say(`It's ${t.replace("’","'")}!`);g.later(()=>{choose.miss=null;pos<GOAL?round():g.finish(miss<2?3:miss<5?2:1)},2100)})};g.was=0;round()});
+  choose(g,g.$(".opts"),o,t,()=>{g.log.push(1);pos++;place();g.was=pos;g.later(()=>{choose.miss=null;pos<GOAL?round():g.finish(miss<2?3:miss<5?2:1)},2100)})};g.was=0;round()});
 
 /* ---- songs ---- */
 const syl=l=>l.split(" ").map(w=>w.split("-").map(s=>`<span>${esc(s)}</span>`).join("")).join(" "),plain=l=>l.replace(/-/g,"");
@@ -2816,10 +2816,10 @@ APPS["monday-drum"]=g=>{const e4=[1,1,1,1],S=[["Mon-day, Tues-day,",[0,1,2,0],e4
   const pads=g.$$(".pad");pads.forEach((b,i)=>b.onclick=()=>{thump(120+i*22);redo(b,"hit",150);g.say(DAYS[i])});
   const go=l=>()=>sing(g,S,l,(n,s,i,k)=>{if(n!==null){thump(k%2?210:130);if(s.p[k]!==undefined)redo(pads[s.p[k]],"hit",220)}},()=>{l?g.$(".lyr").innerHTML=syl("Now sing it!"):g.finish(3);g.$(".lyr").classList.add("said")});
   g.$("#learn").onclick=go(true);g.$("#sing").onclick=go(false);g.$("#game").onclick=order};
- const order=()=>{g.stop();let k=0,miss=0;const sh=mix(DAYS);g.html(ask("Tap the days in order!")+`<p class="lyr said" style="min-height:0" lang="tr"><small style="font:400 1.1rem var(--read)">Pazartesiden başla, sırayla dokun.</small></p><div class="pads">${sh.map(d=>`<button class="pad">${d}</button>`).join("")}</div>`);g.$("#ask").onclick=()=>g.say("Tap the days in order!");g.$("#ask").click();
+ const order=()=>{g.stop();let k=0,miss=0;const sh=mix(DAYS);g.html(ask("Tap the days in order!")+`<p class="lyr said" style="min-height:0" lang="tr"><small style="font:400 1.1rem var(--read)">Pazartesiden başla, sırayla dokun.</small></p><div class="pads">${sh.map(d=>`<button class="pad">${d}</button>`).join("")}</div>`);g.$("#ask").onclick=()=>g.say("Tap the days in order!");
   g.$$(".pad").forEach((b,i)=>b.onclick=()=>{if(b.classList.contains("ok"))return;if(sh[i]===DAYS[k]){b.classList.add("ok");thump(120+k*25);note(FQ[k],.4);g.say(sh[i]);if(++k===7)g.later(()=>after(miss),1200)}else{miss++;oops();redo(b,"wob",400)}})};
  const after=miss=>{g.log=[];g.n=5;g.teams=false;g.turn=0;g.pts=[0,0];g.draw();const qs=mix([0,1,2,3,4,5].map(i=>[`What day comes after ${DAYS[i]}?`,DAYS[i+1]]).concat([1,2,3,4,5,6].map(i=>[`What day comes before ${DAYS[i]}?`,DAYS[i-1]]))).slice(0,5);
-  const r=()=>{const [q,a]=qs[g.log.length];g.html(ask(q)+`<div class="actor">${svg("elephant")}</div><div class="opts"></div>`);const s=()=>g.say(q);g.$("#ask").onclick=s;g.later(s,250);choose(g,g.$(".opts"),three(a,DAYS.filter(d=>!q.includes(d))).map(t=>({t})),a,ok=>{g.say(a);g.mark(ok);g.later(()=>g.log.length<5?r():g.finish(Math.max(1,g.rate()-(miss>4?1:0))),1700)})};r()};
+  const r=()=>{const [q,a]=qs[g.log.length];g.html(ask(q)+`<div class="actor">${svg("elephant")}</div><div class="opts"></div>`);const s=()=>g.say(q);g.$("#ask").onclick=s;choose(g,g.$(".opts"),three(a,DAYS.filter(d=>!q.includes(d))).map(t=>({t})),a,ok=>{g.mark(ok);g.later(()=>g.log.length<5?r():g.finish(Math.max(1,g.rate()-(miss>4?1:0))),1700)})};r()};
  home()};
 
 /* ---- What Lesson Is It? : the names of school lessons ---- */
@@ -2834,11 +2834,11 @@ function learn(g){g.teams=false;g.rounds(8);const seen=new Set();
  g.$$(".les").forEach((b,i)=>b.onclick=()=>{g.say(LES[i].say||LES[i].name);redo(b,"hopb",500);blip();if(!seen.has(i)){seen.add(i);b.classList.add("done");burst(b,10);g.log.push(1);g.draw();if(seen.size===8)g.later(()=>g.finish(3),1900)}})}
 function listen(g){const bag=mix(LES);g.rounds(8);const round=()=>{const l=bag[g.log.length],o=mix([l].concat(mix(LES.filter(x=>x!==l)).slice(0,3)));let miss=0,over=false;
   g.html(ask("Listen! Which book?")+`<div class="lsg four">${o.map(x=>lesBtn(x)).join("")}</div>${peek}`);const open=hide(g,`Phil has ${l.name} today.`,`Phil has ${l.say||l.name} today.`);
-  g.$$(".les").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===l){over=true;open();b.classList.add("done");g.$$(".les").forEach(x=>x!==b&&x.classList.add("dim"));burst(b,18);yay();g.say(`Yes! ${l.say||l.name}!`);g.mark(!miss);g.later(()=>g.log.length<8?round():g.finish(),1900)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim");g.say(`This is ${o[i].say||o[i].name}.`)}})};round()}
+  g.$$(".les").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===l){over=true;open();b.classList.add("done");g.$$(".les").forEach(x=>x!==b&&x.classList.add("dim"));burst(b,18);yay();g.mark(!miss);g.later(()=>g.log.length<8?round():g.finish(),1900)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()}
 function which(g){const all=[].concat(...LES.map(l=>l.things.map(t=>({l,t})))),qs=[];LES.forEach(l=>qs.push(mix(all.filter(q=>q.l===l))[0]));const q2=mix(qs).concat(mix(all.filter(q=>!qs.includes(q))).slice(0,2));g.rounds(10);
  const round=()=>{const {l,t}=q2[g.log.length];let miss=0,over=false;const o=three(l,LES),q=()=>g.say(`Look! ${t[2]||t[1]}. What lesson is it?`);
-  g.html(ask("What lesson is it?")+`<div class="pbub itm">${svg(t[0])}</div><p class="thing">${esc(t[1])}</p><div class="opts">${o.map(x=>`<button class="btn lbt" style="--l:${x.color}">${esc(x.name)}</button>`).join("")}</div>`);g.$("#ask").onclick=q;g.$(".itm").onclick=q;g.later(q,300);
-  g.$$(".lbt").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===l){over=true;b.insertAdjacentHTML("afterbegin",svg(l.p));g.$$(".lbt").forEach(x=>x!==b&&x.classList.add("dim"));burst(b,18);yay();g.$(".ask").lastChild.textContent=`It’s ${l.name}!`;g.say(`Yes! It's ${l.say||l.name}!`);g.mark(!miss);g.later(()=>g.log.length<10?round():g.finish(),2200)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()}
+  g.html(ask("What lesson is it?")+`<div class="pbub itm">${svg(t[0])}</div><p class="thing">${esc(t[1])}</p><div class="opts">${o.map(x=>`<button class="btn lbt" style="--l:${x.color}">${esc(x.name)}</button>`).join("")}</div>`);g.$("#ask").onclick=q;g.$(".itm").onclick=q;
+  g.$$(".lbt").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===l){over=true;b.insertAdjacentHTML("afterbegin",svg(l.p));g.$$(".lbt").forEach(x=>x!==b&&x.classList.add("dim"));burst(b,18);yay();g.$(".ask").lastChild.textContent=`It’s ${l.name}!`;g.mark(!miss);g.later(()=>g.log.length<10?round():g.finish(),2200)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()}
 function table(g){const D=DAYS.slice(0,5),a=mix(LES),pl=[];a.push(...mix(LES).filter(l=>l!==a[7]).slice(0,2));for(let i=0;i<5;i++)pl.push([a[i*2],a[i*2+1]]);if(pl[4][0]===pl[4][1])pl[4][1]=LES.find(l=>l!==pl[4][0]);g.rounds(5);
  g.html(`<div id="top"></div><div class="tt">${D.map(d=>`<div class="day"><b>${d}</b><i></i><i></i></div>`).join("")}</div><div class="tray">${LES.map(l=>lesBtn(l)).join("")}</div>`);
  const round=()=>{const n=g.log.length,[x,y]=pl[n],need=[x,y],day=g.$$(".day")[n];let miss=0;g.$$(".day").forEach((e,i)=>e.classList.toggle("now",i===n));
@@ -2853,13 +2853,13 @@ function times(g){const hs=mix([9,10,11,1,2,3]).slice(0,5).sort((a,b)=>(a<8?a+12
  const build=()=>{const n=g.log.length,d=day[n],t=`${d.l.name} is at ${oc(d.h)}.`,say=sp(`${nm(d.l)} is at ${oc(d.h)}.`);let miss=0,over=false,rot=360;
   g.html(`<div id="top">${ask("Listen! Set the clock.")}${peek}</div><div class="setc"><div class="bkk">${svg(d.l.p)}<b>${esc(d.l.name)}</b></div>${face12(12,true)}</div>${strip(n)}`);g.$$(".sl")[n].classList.add("next");const open=hide(g,t,say),hand=g.$(".setc .hh");
   g.$$(".hr").forEach(b=>{const go=()=>{if(over)return;const h=+b.dataset.h,to=h*30;let k=(to-rot)%360;if(k>180)k-=360;if(k<-180)k+=360;rot+=k;hand.style.transform=`rotate(${rot}deg)`;note(700,.05,.12,"square");
-    if(h===d.h){over=true;open();g.later(()=>{bell();burst(g.$(".setc .ck"),20);const s=g.$$(".sl")[n];s.outerHTML=slot(d,true);burst(g.$$(".sl")[n],10);g.say(say)},420);g.mark(!miss);g.later(()=>g.log.length<5?build():read(),2900)}
-    else{miss++;g.later(()=>{oops();redo(g.$(".setc .ck"),"wob",400);g.say(sp(`This is ${oc(h)}.`))},420)}};
+    if(h===d.h){over=true;open();g.later(()=>{bell();burst(g.$(".setc .ck"),20);const s=g.$$(".sl")[n];s.outerHTML=slot(d,true);burst(g.$$(".sl")[n],10)},420);g.mark(!miss);g.later(()=>g.log.length<5?build():read(),2900)}
+    else{miss++;g.later(()=>{oops();redo(g.$(".setc .ck"),"wob",400)},420)}};
    b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})};
  const order=mix([0,1,2,3,4]);choose.miss=null;
  const read=()=>{const n=g.log.length-5,i=order[n],d=day[i],when=n%2===0,q=when?`What time is ${d.l.name}?`:`It’s ${oc(d.h)}. What lesson is it?`,say=when?`What time is ${nm(d.l)}?`:sp(q),right=when?oc(d.h):d.l.name;
-  g.html(ask(q)+strip(5)+`<div class="opts"></div>`);const s=()=>g.say(say);g.$("#ask").onclick=s;g.later(s,300);
-  choose(g,g.$(".opts"),three(right,day.map(x=>when?oc(x.h):x.l.name)).map(t=>({t})),right,ok=>{const e=g.$$(".sl")[i];e.classList.add("hit");burst(e,14);g.say(sp(`${nm(d.l)} is at ${oc(d.h)}.`));g.mark(ok);g.later(()=>g.log.length<10?read():g.finish(),2500)})};
+  g.html(ask(q)+strip(5)+`<div class="opts"></div>`);const s=()=>g.say(say);g.$("#ask").onclick=s;
+  choose(g,g.$(".opts"),three(right,day.map(x=>when?oc(x.h):x.l.name)).map(t=>({t})),right,ok=>{const e=g.$$(".sl")[i];e.classList.add("hit");burst(e,14);g.mark(ok);g.later(()=>g.log.length<10?read():g.finish(),2500)})};
  build()}
 
 /* ==== Numbers: six quiet games, each with 1 to 20 or 1 to 50 ==== */
@@ -2929,7 +2929,7 @@ APPS["cookie-jar"]=g=>g.begin({en:"Listen and put the cookie in the jar.",tr:"Sa
  const round=()=>{const k=g.log.length,n=ns[k],o=mix([n].concat(decoys(n,topN(lv),5)));let miss=0,over=false;
   g.html(`<div id="top">${ask("Listen! Which cookie?")}${peek}</div><div class="bake"><div class="tray6">${o.map(x=>`<button class="cky" aria-label="Cookie ${x}">${svg("cookie0")}<i class="num ink">${x}</i></button>`).join("")}</div><div class="jar"><svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true"><path d="M34 44h132q26 14 26 46v112q0 32-32 32H40q-32 0-32-32V90q0-32 26-46z" fill="#fff" opacity=".6" stroke="#fff" stroke-width="7"/><rect x="26" y="8" width="148" height="38" rx="15" fill="#FF7A6E"/><rect x="36" y="14" width="90" height="9" rx="4.500" fill="#fff" opacity=".6"/><path d="M26 96v92" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg><div class="in">${`<span>${svg("cookie0")}</span>`.repeat(k)}</div></div></div>`);
   const open=hide(g,`Cookie number ${nw(n)}, please!`,`Cookie number ${nw(n)}, please!`);
-  g.$$(".cky").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;open();burst(b,12);yay();g.say(`Yes! ${nw(n)}!`);toyfly(b,g.$(".jar"),()=>{if(g.live&&g.$(".jar .in"))g.$(".jar .in").insertAdjacentHTML("beforeend",`<span>${svg("cookie0")}</span>`);note(262,.2,.2)});b.style.visibility="hidden";g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2100)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim");g.say(`This is ${nw(o[i])}.`)}})};round()});
+  g.$$(".cky").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;open();burst(b,12);yay();toyfly(b,g.$(".jar"),()=>{if(g.live&&g.$(".jar .in"))g.$(".jar .in").insertAdjacentHTML("beforeend",`<span>${svg("cookie0")}</span>`);note(262,.2,.2)});b.style.visibility="hidden";g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2100)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
 
 /* 3. order: knit the missing number into the scarf */
 const YC=["#FF7A6E","#FFC64B","#6FCF97","#6FA8FF","#C39BF0"];
@@ -2937,8 +2937,8 @@ const yarn=(c,i)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50"
 APPS["cosy-scarf"]=g=>g.begin({en:"Find the missing number and finish the scarf.",tr:"Eksik sayıyı bul, atkıyı tamamla. Hayvanlar üşümesin!",levels:RANGE,teams:true},lv=>{const N=8,max=topN(lv),who=mix(["cat","dog","rabbit","penguin","fox","bird","cow","elephant","mouse","frog"]).slice(0,N),seen=new Set();g.rounds(N);
  const round=()=>{const step=lv&&g.log.length%3===2?mix([2,5,10])[0]:1;let a,h;do{a=step===1?rnd(1,max-4):step===2?rnd(1,21)*2:step;h=rnd(1,4)}while(seen.has(a+"-"+step));if(step===1)seen.add(a+"-1");const s=[0,1,2,3,4].map(i=>a+i*step),n=s[h],o=mix([n].concat(mix([n+step,n-step,n+1,n-1,n+10,n+2].filter((x,i,q)=>x>0&&x<=max&&!s.includes(x)&&q.indexOf(x)===i)).concat(decoys(n,max,6).filter(x=>!s.includes(x))).filter((x,i,q)=>q.indexOf(x)===i).slice(0,2)));let miss=0,over=false;
   g.html(ask("What number is missing?")+`<div class="knit"><div class="ani">${svg(who[g.log.length])}<i class="shawl"></i></div><div class="scarf">${s.map((x,i)=>`<span class="${i===h?"gap":""}" style="--y:${YC[i]}"><i class="num">${i===h?"?":x}</i></span>`).join("")}<em></em></div></div><div class="row balls">${o.map((x,i)=>`<button class="ball" aria-label="${x}">${yarn(YC[(i+h)%5])}<i class="num ink">${x}</i></button>`).join("")}</div>`);
-  const q=()=>g.say(s.map((x,i)=>i===h?"what number":nw(x)).join(", ")+"?");g.$("#ask").onclick=q;g.later(q,300);
-  g.$$(".ball").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const t=g.$(".gap");toyfly(b,t,()=>{if(!t.isConnected)return;t.classList.remove("gap");t.firstChild.textContent=n;burst(t,16);g.$(".knit").classList.add("warm")});b.style.visibility="hidden";yay();g.say(s.map(nw).join(", ")+"!");g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),3400)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim");g.say(nw(o[i]))}})};round()});
+  const q=()=>g.say(s.map((x,i)=>i===h?"what number":nw(x)).join(", ")+"?");g.$("#ask").onclick=q;
+  g.$$(".ball").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const t=g.$(".gap");toyfly(b,t,()=>{if(!t.isConnected)return;t.classList.remove("gap");t.firstChild.textContent=n;burst(t,16);g.$(".knit").classList.add("warm")});b.style.visibility="hidden";yay();g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),3400)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
 
 /* 4. counting on: join the stars */
 const SKY=[
@@ -2953,11 +2953,11 @@ APPS["star-pictures"]=g=>g.begin({en:"Touch the stars in order. What is it?",tr:
   g.html(ask(`Start at ${nw(a)}!`)+`<div class="scn night">${nightSky}<svg class="stars2" viewBox="30 16 340 226" role="group" aria-label="Stars"><path id="sil" d="${d}" fill="none"/><g class="fin"></g><path class="ln" fill="none" stroke="#FFE27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="pts"></g></svg></div>`);
   const sil=g.$("#sil"),L=sil.getTotalLength(),P=Array.from({length:20},(_,i)=>{const p=sil.getPointAtLength(L*i/20);return[p.x,p.y]}),cx=P.reduce((s,p)=>s+p[0],0)/20,cy=P.reduce((s,p)=>s+p[1],0)/20;
   g.$(".pts").innerHTML=P.map(([x,y],i)=>{const dx=x-cx,dy=y-cy,m=Math.hypot(dx,dy)||1;return `<g class="st" data-i="${i}" role="button" tabindex="0" aria-label="${nw(a+i)}"><circle cx="${x}" cy="${y}" r="19" fill="transparent"/><g transform="translate(${x-9} ${y-9}) scale(.28)"><path d="M32 3l9 19 20 2-15 14 4 21-18-11-18 11 4-21L3 24l20-2z" fill="#FFE27A" stroke="#FFE27A" stroke-width="4" stroke-linejoin="round"/></g><text x="${x+dx/m*15}" y="${y+dy/m*14+5}" text-anchor="middle">${a+i}</text></g>`}).join("");
-  const st=g.$$(".st"),q=()=>g.say(`Start at ${nw(a)}!`);g.$("#ask").onclick=q;g.later(q,300);
+  const st=g.$$(".st"),q=()=>g.say(`Start at ${nw(a)}!`);g.$("#ask").onclick=q;
   const nudge=()=>{clearTimeout(hint);hint=g.later(()=>st[k]&&st[k].classList.add("glow"),k?6000:2500)};nudge();
   st.forEach((e,i)=>{const go=()=>{if(k>=20||i<k)return;if(i===k){st[k].classList.remove("glow");e.classList.add("on");k++;note(FQ[(k-1)%8],.35,.2);g.$(".ln").setAttribute("d","M"+P.slice(0,k).map(p=>p.join(" ")).join("L"));g.say(nw(a+i));if(k<20)return nudge();clearTimeout(hint);
-     g.$(".ln").setAttribute("d",d);g.$(".fin").innerHTML=`<g filter="url(#puffS2)"><path d="${d}" fill="${col}"/>${deco}</g>`;g.$(".stars2").classList.add("shown");g.later(()=>{yay();burst(g.$(".fin"),24);g.$("#ask").lastChild.textContent=`It’s ${name}!`;g.say(`It's ${name}!`)},500);g.mark(miss<3);g.later(()=>g.log.length<3?round():g.finish(),3800)}
-    else{miss++;oops();redo(e,"no",400);st[k].classList.add("glow");g.say(`This is ${nw(a+i)}. Find ${nw(a+k)}.`)}};e.onclick=go;e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();go()}}})};round()});
+     g.$(".ln").setAttribute("d",d);g.$(".fin").innerHTML=`<g filter="url(#puffS2)"><path d="${d}" fill="${col}"/>${deco}</g>`;g.$(".stars2").classList.add("shown");g.later(()=>{yay();burst(g.$(".fin"),24);g.$("#ask").lastChild.textContent=`It’s ${name}!`;g.$("#ask").onclick=()=>g.say(`It's ${name}!`)},500);g.mark(miss<3);g.later(()=>g.log.length<3?round():g.finish(),3800)}
+    else{miss++;oops();redo(e,"no",400);st[k].classList.add("glow")}};e.onclick=go;e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();go()}}})};round()});
 
 /* 5. reading: the number is a word on the letter */
 const HC=["#FF9C92","#8FC1FF","#FFD36B","#9BE0B4","#D3B6FF","#FFB27D"];
@@ -2965,15 +2965,15 @@ const hut=(c,n)=>`<svg viewBox="0 0 120 156" preserveAspectRatio="xMidYMax meet"
 APPS["night-post"]=g=>g.begin({en:"Read the letter. Find the house!",tr:"Mektuptaki sayıyı oku, doğru eve götür.",levels:RANGE,teams:true},lv=>{const N=8,ns=lv?mix(bagN(5,21,50).concat(bagN(3,11,20))):bagN(N,3,20);g.rounds(N);
  const round=()=>{const n=ns[g.log.length],o=[n].concat(decoys(n,topN(lv),5)).sort((a,b)=>a-b);let miss=0,over=false;
   g.html(`<button class="env" id="ask" aria-label="Letter for number ${nw(n)}. Tap to listen."><span class="mo">${svg("mouse")}</span><span class="pap"><small>To house number</small><b>${nw(n)}</b></span><span class="spk">${EAR}</span></button><div class="scn night town">${nightSky}<div class="street">${o.map((x,i)=>`<button class="hut" aria-label="House ${x}">${hut(HC[i%6],x)}</button>`).join("")}</div></div>`);
-  g.$("#ask").onclick=()=>g.say(`House number ${nw(n)}.`);if(!g.log.length)g.later(()=>g.say("Read the letter!"),300);
-  g.$$(".hut").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const e=g.$(".pap");toyfly(e,b,()=>{if(!b.isConnected)return;b.classList.add("lit");burst(b,18);bell()});e.style.opacity=.25;yay();g.say(`Number ${nw(n)}! Thank you!`);g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2700)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim");g.say(`This is number ${nw(o[i])}.`)}})};round()});
+  g.$("#ask").onclick=()=>g.say(`House number ${nw(n)}.`);
+  g.$$(".hut").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const e=g.$(".pap");toyfly(e,b,()=>{if(!b.isConnected)return;b.classList.add("lit");burst(b,18);bell()});e.style.opacity=.25;yay();g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2700)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
 
 /* 6. the whole range at once: listen by touching, then hunt the mouse */
 APPS["number-blanket"]=g=>g.begin({en:"Touch the blanket. Then find the mouse!",tr:"Sayılara dokun ve dinle. Sonra battaniyenin altındaki fareyi bul!",levels:RANGE,teams:true},lv=>{const max=topN(lv);if(!g.teams)sc.innerHTML="";
  g.html(`<div id="top"><h3>Touch a number!</h3><button class="btn dark" id="hunt">${svg("mouse")}Find the mouse!</button></div><div class="blk ${lv?"big":""}">${Array.from({length:max},(_,i)=>`<button style="--y:${HC[(i+(i/10|0)*2)%6]}" aria-label="${nw(i+1)}"><i class="num">${i+1}</i></button>`).join("")}</div>`);
  const ps=g.$$(".blk button");let at=0,miss=0,busy=false,ns=[];ps.forEach((b,i)=>b.onclick=()=>{if(busy)return;const v=i+1;if(!at){note(FQ[i%8],.3,.18);redo(b,"up",380);return g.say(nw(v))}
-  if(v===at){busy=true;b.classList.add("found");b.insertAdjacentHTML("beforeend",svg("mouse"));burst(b,18);yay();g.say(`Yes! ${nw(v)}!`);g.mark(!miss);g.later(()=>{b.classList.remove("found");b.lastChild.remove();busy=false;ns.length?seek():g.finish()},2100)}
-  else{miss++;note(196,.2,.15);redo(b,"up",380);g.say(`${nw(v)}. No mouse!`)}});
+  if(v===at){busy=true;b.classList.add("found");b.insertAdjacentHTML("beforeend",svg("mouse"));burst(b,18);yay();g.mark(!miss);g.later(()=>{b.classList.remove("found");b.lastChild.remove();busy=false;ns.length?seek():g.finish()},2100)}
+  else{miss++;note(196,.2,.15);redo(b,"up",380)}});
  const seek=()=>{at=ns.pop();miss=0;const t=`The mouse is under number ${nw(at)}!`;g.$("#top").innerHTML=ask("Listen! Where is the mouse?")+peek;hide(g,t,t)};
  g.$("#hunt").onclick=()=>{blip();ns=lv?bagN(4,21,50).concat(bagN(2,11,20)):bagN(6,3,20);ns=mix(ns);g.rounds(6);seek()}});
 
@@ -3014,7 +3014,7 @@ Object.keys(BOOKS).forEach(id=>{APPS[id]=g=>{const B=BOOKS[id];let p=0;
  g.html(`<div class="bk"><div class="pic"></div><p class="txtp"></p><div class="turn"><button class="btn" id="pv" aria-label="Page back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>Back</button><button class="btn" id="rd">Read to me</button><button class="btn dark" id="nx"><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button></div></div>`);
  const show=()=>{const [t,c,a]=B.pages[p];sc.textContent=`${p+1} / ${B.pages.length}`;g.$(".pic").style.background=c;g.$(".pic").innerHTML=`<svg class="in" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a}</svg>`;g.$(".txtp").innerHTML=t.split(" ").map(w=>`<button>${esc(w)}</button>`).join("");g.$$(".txtp button").forEach(b=>b.onclick=()=>{speak.word=null;g.$$(".txtp button").forEach(x=>x.classList.toggle("on",x===b));g.say(b.textContent.replace(/[“”.,!?]/g,"").replace("’","'"),()=>b.classList.remove("on"))});g.$("#pv").disabled=!p;g.$("#nx b").textContent=p<B.pages.length-1?"Next":"Quiz";g.later(read,350)};
  g.$("#rd").onclick=read;g.$("#pv").onclick=()=>{g.stop();p--;blip(500,350,.08);show()};g.$("#nx").onclick=()=>{g.stop();speak.word=null;blip(350,500,.08);if(p<B.pages.length-1){p++;show()}else quiz()};
- const quiz=()=>{g.log=[];g.pts=[0,0];g.turn=0;g.teams=false;g.rounds(B.quiz.length);const r=()=>{const [q,o,a,pc]=B.quiz[g.log.length];g.html(ask(q)+`<div class="actor">${svg("elephant")}</div><div class="opts"></div>`);const s=()=>g.say(q.replace("’","'"));g.$("#ask").onclick=s;g.later(s,250);choose(g,g.$(".opts"),mix(o).map(t=>({t,pic:pc?t:0})),a,ok=>{g.say(a);g.mark(ok);g.later(()=>g.log.length<B.quiz.length?r():g.finish(),1700)})};r()};
+ const quiz=()=>{g.log=[];g.pts=[0,0];g.turn=0;g.teams=false;g.rounds(B.quiz.length);const r=()=>{const [q,o,a,pc]=B.quiz[g.log.length];g.html(ask(q)+`<div class="actor">${svg("elephant")}</div><div class="opts"></div>`);const s=()=>g.say(q.replace("’","'"));g.$("#ask").onclick=s;choose(g,g.$(".opts"),mix(o).map(t=>({t,pic:pc?t:0})),a,ok=>{g.mark(ok);g.later(()=>g.log.length<B.quiz.length?r():g.finish(),1700)})};r()};
  show()}});
 
 /* ---- make ---- */
@@ -3063,7 +3063,7 @@ APPS.weather=g=>{const home=()=>g.begin({en:"Spin the wheel. What’s the weathe
   const W=g.$(".whl svg"),O=g.$(".opts"),q=()=>g.say("What's the weather like?");g.$("#ask").onclick=q;
   const ready=()=>{delete O.dataset.done;O.innerHTML=`<button class="btn dark">Spin!</button>`;O.firstChild.onclick=()=>{O.innerHTML=`<button class="btn dim" disabled>…</button>`;if(seen.length===WK.length)seen=[];const i=mix(WK.map((_,j)=>j).filter(j=>!seen.includes(j)))[0];seen.push(i);const target=360-i*45,base=Math.ceil(rot/360)*360;rot=base+720+target+(Math.random()*24-12);W.style.transform=`rotate(${rot}deg)`;
    if(!calm.matches)for(let t=0,n=0;n<20;n++){t+=40+n*n*.75;g.later(()=>note(700,.05,.12,"square"),t)}
-   g.later(()=>{q();const a=`It’s ${WK[i]}.`;choose(g,O,three(WK[i],WK).map(k=>({t:`It’s ${k}.`})),a,ok=>{g.say(a.replace("’","'"));g.mark(ok);g.later(()=>g.log.length<6?ready():g.finish(),1800)})},calm.matches?300:2750)}};ready()});
+   g.later(()=>{q();const a=`It’s ${WK[i]}.`;choose(g,O,three(WK[i],WK).map(k=>({t:`It’s ${k}.`})),a,ok=>{g.mark(ok);g.later(()=>g.log.length<6?ready():g.finish(),1800)})},calm.matches?300:2750)}};ready()});
  home();const add=()=>{const r=document.createElement("button");r.className="btn";r.innerHTML=PR+"Print the wheel";r.onclick=()=>{win(g);printer(`<svg viewBox="0 0 520 340"><g transform="translate(165 170)">${wheelSvg(false,true).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(400 60)"><path d="M0 0l34 150h-68z" fill="#fff" stroke="${I}" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/><circle cy="126" r="5" fill="${I}"/><text y="190" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="17" fill="${I}">Cut the arrow.</text><text y="216" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="17" fill="${I}">Pin it to the wheel.</text></g></svg>`)};const b=g.$(".begin");if(b)b.appendChild(r)};add();const old=g.begin.bind(g);g.begin=(o,f)=>{old(o,f);add()}};
 
 show();badges();route();addEventListener("hashchange",route);addEventListener("popstate",route);
