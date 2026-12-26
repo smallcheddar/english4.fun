@@ -2392,6 +2392,35 @@ APPS["egg-timer"]=g=>{
   live.textContent={ready:"Ready",running:"Timer running",paused:"Paused",done:"Time’s up!"}[phase];
   syncWake();
  }
+ let shellSource;
+ function hushShell(){if(shellSource){try{shellSource.stop()}catch{}shellSource=null}}
+ function shellSound(level){
+  if(!loud||!g.live)return;
+  try{
+   hushShell();
+   ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+   if(ac.state==="suspended")ac.resume().catch(()=>{});
+   const sr=ac.sampleRate,buf=ac.createBuffer(1,Math.ceil(sr*.54),sr),data=buf.getChannelData(0);
+   // A brittle snap followed by progressively smaller shell fragments.
+   const offsets=[0,.021,.061,.094,.148,.166,.227,.298,.316,.383];
+   for(let j=0;j<2+level*2;j++){
+    const i0=Math.floor((offsets[j]+(j?Math.random()*.009:0))*sr);
+    const body=j===0||j===4||j===7;
+    const gain=(.32+.07*level)*(body?1:.33+Math.random()*.27);
+    const freq=body?840+Math.random()*430:1800+Math.random()*1500;
+    let prev=0;
+    for(let i=0;i<sr*.085;i++){
+     const t=i/sr,r=Math.random()*2-1,w=6.2831853*freq*t;
+     const grain=(r-prev)*.46+.22*Math.sin(w)+.13*Math.sin(w*2.41);
+     data[i0+i]+=gain*grain*Math.exp(-t*(body?93:185));prev=r;
+    }
+   }
+   const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);
+   src.onended=()=>{src.disconnect();if(shellSource===src)shellSource=null};
+   shellSource=src;src.start();
+  }catch{}
+ }
+ $("sound").addEventListener("click",hushShell);
  function paint(){
   const seconds=Math.ceil(left/1000),m=Math.floor(seconds/60),s=seconds%60;
   const str=two(m)+two(s),fraction=left/span;
@@ -2402,6 +2431,11 @@ APPS["egg-timer"]=g=>{
    digits.setAttribute("aria-label",m+" min "+s+" sec");
   }
   progress.style.transform="scaleX("+fraction+")";
+  const before=main.classList.contains("split3")?3:main.classList.contains("split2")?2:main.classList.contains("split1")?1:0;
+  const after=fraction<=.14||fraction<=.4&&seconds<=3?3:fraction<=.4?2:fraction<=.72?1:0;
+  if(phase==="done")shellSound(4);
+  else if(phase==="running"&&after>before)shellSound(after);
+  else if(phase!=="running")hushShell();
   main.classList.toggle("split1",fraction<=.72);
   main.classList.toggle("split2",fraction<=.4);
   main.classList.toggle("split3",fraction<=.14||fraction<=.4&&seconds<=3);
@@ -2479,6 +2513,7 @@ APPS["egg-timer"]=g=>{
  document.addEventListener("visibilitychange",resumeView);
  window.addEventListener("pageshow",resumeView);
  g.cleanup=()=>{
+  hushShell();$("sound").removeEventListener("click",hushShell);
   phase="closed";clearTimeout(alarm);clearTimeout(echo);syncWake();
   document.removeEventListener("visibilitychange",resumeView);
   window.removeEventListener("pageshow",resumeView);
