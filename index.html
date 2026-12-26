@@ -1344,8 +1344,15 @@ const CARDS=[
  {title:"Colour Phil",tr:"Phil bugün ne renk olsun?",type:"make",grades:[2],color:"#FFF3D6",art:"crayon",url:"#colour-phil"},
  {title:"Weather Wheel",tr:"Çarkı yap, havayı söyle.",type:"make",grades:[3,4],color:"#FFA6C9",art:"weather",url:"#weather"}
 ];
-/* Words inside the bubbles. Each needs a drawing in PIC. */
-const WORDS=["apple","sun","fish","star","ball","house","tree","egg","hat","cake","car","cheese"];
+/* Phil's picture words. Start with one from each group and alternate topics.
+   Based on MEB primary English themes 2–6, with the original favourites retained. */
+const BUBBLE_GROUPS=[
+ ["book","pencil","eraser","notebook","sharpener","glue","crayon","scissors","clock","chair","pen","ruler","school bag","paintbrush","calculator","folder"],
+ ["apple","banana","orange","pear","strawberry","grapes","cherry","lemon","egg","milk","cake","cheese","carrot","ice cream","water","bread"],
+ ["cat","dog","fish","bird","duck","frog","rabbit","bee","cow","sheep","elephant","penguin","fox","family","tooth","glasses"],
+ ["sun","moon","star","cloud","tree","flower","house","car","boat","ball","hat","sock","T-shirt","shoe","dress","rainy"]
+];
+const BUBBLE_ART={"school bag":"bag",paintbrush:"i-brush",calculator:"i-calc",family:"i-family",tooth:"i-tooth"};
 /* Word lists for Word Pop, Sock Match and Spelling Train. Each word needs a drawing in PIC. */
 const TOPICS={
  Animals:["cat","dog","fish","bird","duck","frog","rabbit","bee","cow","elephant","penguin","fox"],
@@ -1380,6 +1387,20 @@ const pimg=n=>RAS[n]?`<image href="${RAS[n]}" x="-8" y="-8" width="80" height="8
 const I="#25164A";
 const face=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-10" r="4" fill="${I}"/><circle cx="10" r="4" fill="${I}"/><path d="M-6 8q6 7 12 0" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/></g>`;
 const PIC={
+/* Extra picture symbols for the home page, in the same 64-unit viewBox as PIC. */
+eraser:`<g transform="rotate(-38 32 32)"><rect x="4" y="18" width="56" height="31" rx="7" fill="#ce4b70"/><rect x="4" y="15" width="56" height="27" rx="7" fill="#ff89a3"/><path d="M23 15h21v34H23z" fill="#275eba"/><path d="M23 15h21v27H23z" fill="#529bff"/><path d="M11 20h42" stroke="white" opacity=".5" stroke-width="3" stroke-linecap="round"/></g>`,
+notebook:`<rect x="12" y="4" width="44" height="56" rx="6" fill="#146684"/><rect x="12" y="7" width="42" height="50" rx="5" fill="#e6f6ff"/><rect x="12" y="3" width="44" height="50" rx="6" fill="#21c2ba"/><path d="M19 7v42" stroke="#129e9b" stroke-width="3"/><path d="M8 12h9M8 23h9M8 34h9M8 45h9" stroke="#44416c" stroke-width="5" stroke-linecap="round"/><rect x="24" y="13" width="26" height="17" rx="3" fill="white"/><path d="M29 19h16m-16 5h11" stroke="#8fbaca" stroke-width="2.5" stroke-linecap="round"/>`,
+sharpener:`<g transform="rotate(-15 32 32)"><rect x="10" y="9" width="44" height="48" rx="8" fill="#383da8"/><rect x="10" y="6" width="44" height="34" rx="6" fill="#818bff"/><path d="M17 38l4-29h17l-4 29z" fill="#414794"/><path d="M27 38l3-29h14l-3 29z" fill="#f5f9ff" stroke="#b7c7dd" stroke-width="2"/><circle cx="36" cy="23" r="5" fill="#7a86a3"/><path d="M33 23h6" stroke="white" stroke-width="2"/><ellipse cx="28" cy="48" rx="11" ry="7" fill="#20193e" stroke="#919bef" stroke-width="2"/></g>`,
+glue:`<path d="M24 19h16v5q12 1 12 11v18q0 7-7 7H19q-7 0-7-7V35q0-10 12-11z" fill="#effaff" stroke="#9abada" stroke-width="3"/><path d="M22 21v-8h5l2-10h6l2 10h5v8z" fill="#ff8133"/><path d="M22 18h20" stroke="#e8531c" stroke-width="3"/><rect x="15" y="32" width="34" height="22" rx="4" fill="#448ef3"/><path d="M32 34q-15 17 0 17t0-17" fill="white"/>`,
+pen:`<g transform="rotate(40 32 32)"><path d="M25 46l7 16 7-16" fill="#878ca8"/><path d="M32 58v3" stroke="#24194c" stroke-width="4" stroke-linecap="round"/><rect x="25" y="7" width="14" height="42" rx="3" fill="#337ee6"/><rect x="23" y="4" width="18" height="23" rx="4" fill="#272967"/><path d="M38 8h6v17M25 43h14" stroke="#66c8ff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M28 9v12m1 10v7" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".65"/></g>`,
+folder:`<path d="M5 52L3 15q0-6 6-6h15l7 7h22q5 0 5 6v30z" fill="#ed8b28"/><rect x="9" y="19" width="44" height="29" rx="3" fill="#f5fcff"/><path d="M5 52l5-23q1-5 6-5h42q5 0 4 5l-5 22q-1 5-6 5H10q-5 0-5-4" fill="#ffc439"/><path d="M15 28h42" stroke="#ffe794" stroke-width="4" stroke-linecap="round"/>`,
+pear:`<path d="M32 18q-2-9 5-14" stroke="#78432a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M33 14Q15 16 14 3q14-2 19 11" fill="#2ba356"/><path d="M32 13c-12 0-8 12-18 21C1 52 19 61 32 61s31-9 18-27C40 25 44 13 32 13" fill="#8fbe27"/><path d="M32 13c-12 0-8 12-18 21C3 50 21 56 31 55s24-9 15-25C39 20 43 13 32 13" fill="#c1e448"/><path d="M28 23q-1 6-7 12" stroke="#f2ffac" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+strawberry:`<path d="M32 15C-9 4 10 51 29 60q3 2 6 0C54 51 73 4 32 15" fill="#df354e"/><path d="M32 15C-7 4 11 46 29 55Q55 39 50 17Q45 11 32 15" fill="#ff5758"/><path d="M32 11Q22 3 12 8l10 7-8 7 15-3 4 8 4-9 14 4-8-8 8-7-15 3V2h-5z" fill="#27ac64"/><path d="M18 28v2m8 6v2m-3-13v2m17 0v2m6 4v2m-12 0v2m-3 8v2m8-5v2" stroke="#fff3a9" stroke-width="3" stroke-linecap="round"/>`,
+grapes:`<path d="M30 20q0-12 8-17" stroke="#785137" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M32 16Q21-2 8 6q5 14 24 10M33 14Q48-2 59 9q-8 11-26 5" fill="#3fbb69"/>`+[[32,51],[23,39],[41,39],[14,25],[50,25],[32,23],[32,35]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="10" fill="#6838ae"/><circle r="8.4" cy="-1" fill="#975be3"/><circle cx="-3" cy="-4" r="2.5" fill="#dbc4ff"/></g>`).join(""),
+cherry:`<path d="M29 37Q37 25 43 4" stroke="#4f8e37" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40 11Q14-2 9 17q17 7 31-6" fill="#2db669"/><path d="M30 29C6 18 4 58 29 60c25 1 32-40 1-31" fill="#c62446"/><ellipse cx="27" cy="41" rx="15" ry="14" fill="#f23854"/><path d="M18 41q1-6 7-6" stroke="#ffa7b6" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+lemon:`<path d="M43 18Q27 14 31 3q14-1 15 13" fill="#36b664"/><path d="M7 43C1 29 23 7 43 13q5 1 9-2 6-2 5 6l-1 6C65 44 37 59 21 54q-5-2-9 0-10 3-5-11" fill="#ffb629"/><ellipse cx="31" cy="32" rx="26" ry="18" transform="rotate(-27 31 32)" fill="#ffdf39"/><path d="M15 34q4-9 15-12" fill="none" stroke="#fff7af" stroke-width="5" stroke-linecap="round"/>`,
+water:`<path d="M12 7h40l-5 47q0 5-6 5H23q-6 0-6-5z" fill="#edfaff" stroke="#74b7e1" stroke-width="4" stroke-linejoin="round"/><path d="M17 24q7-5 15 0t15 0l-3 30H20z" fill="#35b9fa"/><path d="M22 16l2 28" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".8"/><circle cx="37" cy="40" r="3" fill="#bdf4ff"/><circle cx="33" cy="32" r="2" fill="#bdf4ff"/>`,
+bread:`<g transform="rotate(-10 32 32)"><rect x="2" y="14" width="60" height="39" rx="19" fill="#b3672d"/><rect x="2" y="11" width="60" height="37" rx="18" fill="#f1a543"/><path d="M18 15l5 12m7-12 5 12m7-12 5 12" stroke="#ffe0a0" stroke-width="6" stroke-linecap="round"/><path d="M9 34q3 8 12 8" stroke="#ffd38d" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
 apple:`<path d="M32 20c-16-10-26 4-22 20 4 14 14 20 22 14 8 6 18 0 22-14 4-16-6-30-22-20z" fill="#FF5A4E"/><path d="M32 20q0-9 5-14" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/><path d="M37 14q10-10 16-2-8 8-16 2z" fill="#2FCB88"/>`,
 sun:`<g stroke="#FF9F1C" stroke-width="6" stroke-linecap="round"><path d="M32 4v6M32 54v6M4 32h6M54 32h6M12 12l4 4M48 48l4 4M52 12l-4 4M16 48l-4 4"/></g><circle cx="32" cy="32" r="16" fill="#FFC62B"/>${face(32,30,.6)}`,
 fish:`<path d="M44 32l16-13v26z" fill="#FF7A2F"/><ellipse cx="28" cy="32" rx="23" ry="16" fill="#FFA23F"/><path d="M28 17q10 15 0 30" fill="none" stroke="#fff" stroke-width="5"/><circle cx="16" cy="28" r="3.5" fill="${I}"/>`,
@@ -1474,19 +1495,32 @@ const barEl=document.querySelector(".bar"),stick=()=>barEl.classList.toggle("stu
 
 /* ---------- Phil and picture words ---------- */
 const scene=$("scene"),SLOT=[[13,20,"l",-10],[13,75,"l",8],[86,22,"r",10],[90,74,"r",-9]];
-let deck=[];const next=()=>{if(!deck.length)deck=WORDS.slice().sort(()=>Math.random()-.5);return deck.pop()};
+const mix=a=>{a=a.slice();for(let i=a.length;i-->1;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[];
+function next(previous){
+ if(!deck.length){
+  // Some bubbles can stay on screen for an entire round.
+  const busy=new Set([previous,...Array.from(scene.querySelectorAll(".bub"),b=>b.dataset.word)]);
+  const groups=BUBBLE_GROUPS.map(group=>mix(group.filter(w=>!busy.has(w))));
+  while(groups.some(group=>group.length)){
+   for(const group of mix(groups))if(group.length)deck.push(group.pop());
+  }
+ }
+ return deck.shift();
+}
 const redo=(el,c,ms)=>{el.classList.remove(c);el.getBoundingClientRect();el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)};
-function blow(slot,first){
- const [x,y,side,tilt]=slot,w=next(),b=document.createElement("button");
+function blow(slot,first,previous){
+ const [x,y,side,tilt]=slot,w=next(previous),b=document.createElement("button");
+ b.dataset.word=w;
  b.className="bub new "+side;b.style.left=x+"%";b.style.top=y+"%";b.style.setProperty("--tilt",tilt+"deg");
  b.style.setProperty("--dx",(18-x)/13.5*100+"%");b.style.setProperty("--dy",(39-y)*.61/13.5*100+"%");
  b.setAttribute("aria-label","Listen: "+w);
- b.innerHTML=`<i>${toy(w)}</i><em aria-hidden="true">${esc(w)}</em>`;
+ b.innerHTML=`<i>${toy(BUBBLE_ART[w]||w)}</i><em aria-hidden="true">${esc(w)}</em>`;
  if(first!=null)b.style.animationDelay=first*.16+"s";else redo(scene,"puffing",500);
  b.onclick=()=>{if(b.classList.contains("pop"))return;b.classList.remove("new");b.classList.add("pop");burst(b);blip();speak(w);$("live").textContent=w;
-  setTimeout(()=>{const f=document.activeElement===b;b.remove();const n=blow(slot);if(f)n.focus({preventScroll:true})},1700)};
+  setTimeout(()=>{const f=document.activeElement===b;b.remove();const n=blow(slot,null,w);if(f)n.focus({preventScroll:true})},1700)};
  scene.appendChild(b);return b}
-SLOT.forEach(blow);
+SLOT.forEach((slot,i)=>blow(slot,i));
 const LINES=["Hi, I’m Phil!","Let’s explore!","Ready to play?","Try a picture!"];
 let line=0,back;
 $("meet").onclick=$("phil").onclick=()=>{
@@ -1687,7 +1721,6 @@ const EAR=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12v8h5l8 6V6l
 const STAR=on=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l8 18 19 2-14 13 4 19-17-10-17 10 4-19L5 25l19-2z" fill="${on?"url(#gStar)":"#fff"}" stroke="${I}" stroke-width="4" stroke-linejoin="round" opacity="${on?1:.35}"/></svg>`;
 const a_an=w=>w==="scissors"||w==="glasses"?w:w==="milk"?w:w==="sun"||w==="moon"?"the "+w:(/^[aeiou]/.test(w)?"an ":"a ")+w;
 const thisIs=w=>(w==="scissors"||w==="glasses"?"These are ":"This is ")+a_an(w)+".";
-const mix=a=>{a=a.slice();for(let i=a.length;i-->1;){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const three=(right,all)=>mix([right].concat(mix(all.filter(x=>x!==right)).slice(0,2)));
 
 /* ==================== notes ==================== */
