@@ -409,6 +409,139 @@ svg{display:block}[hidden]{display:none!important}
  </g>
 </defs></svg>
 
+<!-- Popcorn Machine. The picker and the home card use the same illustrated parts. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="ppRed" x2="0" y2="1">
+  <stop stop-color="#FFA191"/><stop offset=".13" stop-color="#FF645A"/><stop offset=".5" stop-color="#F63343"/><stop offset=".86" stop-color="#D3123E"/><stop offset="1" stop-color="#A41238"/>
+ </linearGradient>
+ <linearGradient id="ppSide">
+  <stop stop-color="#AB1537"/><stop offset=".19" stop-color="#FF5051"/><stop offset=".38" stop-color="#FF7766"/><stop offset=".66" stop-color="#F63243"/><stop offset="1" stop-color="#AD0B40"/>
+ </linearGradient>
+ <linearGradient id="ppGlass" x2=".34" y2="1">
+  <stop stop-color="#3487AE"/><stop offset=".18" stop-color="#64CBD9"/><stop offset=".53" stop-color="#BFF6ED"/><stop offset=".8" stop-color="#A4E7D9"/><stop offset="1" stop-color="#45B6B1"/>
+ </linearGradient>
+ <linearGradient id="ppMilk" x2="0" y2="1">
+  <stop stop-color="#FFF6D5"/><stop offset=".48" stop-color="#FFFEFA"/><stop offset=".74" stop-color="#FFF2CB"/><stop offset="1" stop-color="#F0AD74"/>
+ </linearGradient>
+ <linearGradient id="ppGold" x2="0" y2="1">
+  <stop stop-color="#FFF8AB"/><stop offset=".32" stop-color="#FFCE41"/><stop offset=".73" stop-color="#FFA318"/><stop offset="1" stop-color="#DA6012"/>
+ </linearGradient>
+ <radialGradient id="ppKern" cx=".35" cy=".15" r=".91">
+  <stop stop-color="#FFF5A0"/><stop offset=".4" stop-color="#FFDE5D"/><stop offset=".75" stop-color="#FFC02F"/><stop offset="1" stop-color="#F48C13"/>
+ </radialGradient>
+ <radialGradient id="ppCream" cx=".42" cy=".24" r=".79">
+  <stop stop-color="white"/><stop offset=".54" stop-color="#FFFDEF"/><stop offset=".78" stop-color="#FFF3C1"/><stop offset=".93" stop-color="#FFDC7D"/><stop offset="1" stop-color="#FFB234"/>
+ </radialGradient>
+ <radialGradient id="ppBulb" cx=".33" cy=".23" r=".76">
+  <stop stop-color="#FFF"/><stop offset=".42" stop-color="#FFFFD7"/><stop offset=".78" stop-color="#FFE566"/><stop offset="1" stop-color="#FCAE17"/>
+ </radialGradient>
+ <radialGradient id="ppShadow"><stop stop-color="#87203A" stop-opacity=".6"/><stop offset="1" stop-color="#83203B" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ppButton" cx=".38" cy=".25" r=".79">
+  <stop stop-color="#A5FFD9"/><stop offset=".55" stop-color="#26E0AB"/><stop offset=".92" stop-color="#049588"/><stop offset="1" stop-color="#065464"/>
+ </radialGradient>
+ <g id="ppStar">
+  <path d="M0-19L6-6 21-4 10 6 13 21 0 13-13 21-10 6-21-4-6-6Z" stroke="#BF431D" stroke-width="5" stroke-linejoin="round" fill="#BF431D"/>
+  <path d="M0-22L6-9 21-7 10 3 13 18 0 10-13 18-10 3-21-7-6-9Z" stroke="#FFCB38" stroke-width="4" stroke-linejoin="round" fill="url(#ppGold)"/>
+ </g>
+ <g id="ppShine" fill="#fff"><path d="M0-29Q4-4 25 0Q4 4 0 29Q-4 4-25 0Q-4-4 0-29"/></g>
+ <g id="ppPuff">
+  <path d="M-15 18C-40 21-47-14-27-17Q-24-37-5-31Q13-43 23-24Q45-19 32-2Q44 16 23 20Q4 45-15 18" fill="#E78C20"/>
+  <path d="M-15 14C-43 18-42-14-27-18Q-23-37-4-31Q13-44 23-25Q45-19 32-3Q44 16 22 16Q6 40-15 14" fill="url(#ppCream)"/>
+  <path d="M-19-18Q-12-29 0-19M6 11Q15 6 20 11" stroke="#FFD76B" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M-10 4Q-4-8 5-3Q4 8-10 4" fill="#EDA226"/>
+ </g>
+ <g id="ppKernel">
+  <path d="M-49-11Q-45-29-8-29Q40-31 49-15Q58 4 36 22Q17 38-16 30Q-56 20-49-11Z" fill="#B75E0E"/>
+  <path d="M-49-14Q-45-30-8-30Q40-33 49-16Q57 2 35 19Q17 33-16 26Q-56 17-49-14Z" fill="url(#ppKern)" stroke="#FCA62C" stroke-width="1.6"/>
+  <path d="M-39-16Q-30-24-13-24" fill="none" stroke="#FFFECD" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <path d="M-8 25L2 18 13 24Q2 28-8 25" fill="#FFE2A2"/>
+ </g>
+ <g id="ppLamp">
+  <circle r="11" cy="2" fill="#9D1536"/><circle r="9.5" fill="url(#ppBulb)"/><circle r="3.1" cx="-3" cy="-3" fill="#FFF"/>
+ </g>
+ <g id="ppCabinet">
+  <ellipse cx="290" cy="590" rx="290" ry="39" fill="url(#ppShadow)"/>
+  <rect x="80" y="532" width="81" height="67" rx="23" fill="#5F2547"/>
+  <rect x="419" y="532" width="81" height="67" rx="23" fill="#5F2547"/>
+  <rect x="62" y="120" width="456" height="382" rx="20" fill="#9A2243"/>
+  <rect x="72" y="141" width="436" height="331" rx="16" fill="url(#ppGlass)"/>
+  <g fill="white" opacity=".31">
+   <path d="M94 307L169 158H255L94 430ZM154 466L350 146H389L197 466ZM375 465L496 267V327L416 465Z"/>
+  </g>
+  <path d="M91 164V448M490 161V447" stroke="white" stroke-width="12" opacity=".45"/>
+  <path fill="#67497E" opacity=".18" d="M80 150H498V199Q425 211 365 193Q303 211 239 193Q166 207 80 198Z"/>
+  <g fill="#fff" opacity=".52"><circle cx="156" cy="290" r="5"/><circle cx="149" cy="305" r="3"/><circle cx="394" cy="228" r="3"/><circle cx="206" cy="414" r="4"/></g>
+ </g>
+ <g id="ppPost">
+  <rect x="57" y="140" width="40" height="336" rx="9" fill="url(#ppSide)"/>
+  <use href="#ppLamp" x="77" y="208"/><use href="#ppLamp" x="77" y="260"/><use href="#ppLamp" x="77" y="312"/>
+  <use href="#ppLamp" x="77" y="364"/><use href="#ppLamp" x="77" y="416"/>
+ </g>
+ <g id="ppVent">
+  <rect x="106" y="492" width="94" height="12" rx="6" fill="#871135"/>
+  <rect x="94" y="512" width="106" height="12" rx="6" fill="#871135"/>
+  <rect x="118" y="532" width="82" height="12" rx="6" fill="#871135"/>
+  <path d="M111 506H194M99 526H194M124 546H194" stroke="#FF8A81" opacity=".8" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g id="ppCase">
+  <use href="#ppPost"/><use href="#ppPost" transform="translate(580) scale(-1 1)"/>
+  <rect x="42" y="450" width="496" height="128" rx="30" fill="#9F1038"/>
+  <rect x="42" y="443" width="496" height="125" rx="29" fill="url(#ppRed)"/>
+  <rect x="34" y="445" width="512" height="29" rx="13" fill="#C6312F"/>
+  <rect x="34" y="442" width="512" height="25" rx="12" fill="url(#ppGold)"/>
+  <path d="M51 447H526" stroke="#FFF8CC" stroke-width="5" stroke-linecap="round"/>
+  <use href="#ppVent"/><use href="#ppVent" transform="translate(580) scale(-1 1)"/>
+  <rect x="222" y="474" width="136" height="82" rx="41" fill="#A00E36"/>
+  <rect x="222" y="470" width="136" height="80" rx="40" fill="url(#ppGold)"/>
+  <rect x="232" y="480" width="116" height="60" rx="30" fill="#282059"/>
+  <rect x="236" y="483" width="108" height="51" rx="26" fill="url(#ppButton)"/>
+  <path d="M269 491H309" stroke="#C6FFEA" stroke-width="5" stroke-linecap="round" opacity=".88"/>
+  <path d="M290 500v9M280 504a13 13 0 1 0 20 0" stroke="#FFF" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M26 134L78 62Q86 51 110 51H470Q494 51 502 62L554 134V157Q530 215 483 169Q449 214 419 170Q380 213 354 169Q326 213 290 169Q256 213 226 169Q198 213 160 169Q125 213 94 169Q51 210 26 157Z" fill="#A61236"/>
+  <path d="M26 128L78 62Q86 51 110 51H470Q494 51 502 62L554 128V151Q531 207 488 162Q458 201 422 162Q388 201 356 162Q323 201 290 162Q257 201 224 162Q191 201 158 162Q125 201 92 162Q51 206 26 151Z" fill="url(#ppRed)"/>
+  <g fill="url(#ppMilk)">
+   <path d="M131 51H184L158 129V157Q125 205 92 157V129Z"/>
+   <path d="M237 51H290V157Q257 205 224 157V129Z"/>
+   <path d="M343 51H396L422 129V157Q389 205 356 157V129Z"/>
+   <path d="M449 51H475Q494 51 502 62L554 128V151Q533 205 488 157V129Z"/>
+  </g>
+  <path d="M34 131H548" stroke="white" opacity=".39" stroke-width="9" stroke-linecap="round"/>
+  <rect x="94" y="18" width="392" height="101" rx="48" fill="#AD173D"/>
+  <rect x="94" y="9" width="392" height="102" rx="48" fill="url(#ppGold)"/>
+  <rect x="103" y="18" width="374" height="84" rx="42" fill="#DF591F"/>
+  <rect x="103" y="23" width="374" height="79" rx="39" fill="url(#ppMilk)"/>
+  <use href="#ppStar" transform="translate(137 62) rotate(-10) scale(.8)"/>
+  <use href="#ppStar" transform="translate(443 62) rotate(10) scale(.8)"/>
+  <g font-family="DynaPuff,sans-serif" font-size="49" font-weight="700" text-anchor="middle">
+   <text x="290" y="83" fill="#B31B42">POPCORN</text><text x="290" y="79" fill="#F43C43">POPCORN</text>
+  </g>
+  <use href="#ppPuff" transform="translate(48 564) scale(1.07) rotate(17)"/>
+  <use href="#ppPuff" transform="translate(126 593) rotate(18) scale(.55)"/>
+  <use href="#ppPuff" transform="translate(474 585) rotate(-20) scale(.88)"/>
+  <use href="#ppPuff" transform="translate(537 578) rotate(14) scale(1.02)"/>
+  <use href="#ppPuff" transform="translate(511 541) rotate(-15) scale(.79)"/>
+ </g>
+ <g id="ppEye">
+  <ellipse rx="20" ry="26" fill="url(#gEye)"/>
+  <ellipse cx="-5" cy="-9" rx="7" ry="8" fill="#FFF"/>
+  <circle cx="7" cy="9" r="3.4" fill="#FFF"/>
+ </g>
+ <g id="ppCloud">
+  <path d="M95 268C-6 265-17 151 55 125Q34 43 151 60C179-5 260-3 286 34C363-17 427 25 420 70C486 46 514 90 497 132C573 174 529 275 457 269C447 318 361 346 310 312C262 353 186 340 166 312Q105 325 95 268" fill="#E89524"/>
+  <path d="M95 256C-6 253-17 139 55 113Q34 31 151 48C179-17 260-15 286 22C363-29 427 13 420 58C486 34 514 78 497 120C573 162 529 263 457 257C447 306 361 334 310 300C262 341 186 328 166 300Q105 313 95 256" fill="url(#ppCream)"/>
+  <ellipse cx="273" cy="193" rx="202" ry="89" fill="#FFFCEF" opacity=".62"/>
+  <g fill="none" stroke-linecap="round">
+   <path d="M40 173Q48 135 91 137M132 85Q150 71 163 84M433 89Q468 76 469 118M347 284Q382 295 409 267" stroke="#FFCF5B" stroke-width="10" opacity=".64"/>
+   <path d="M178 53Q205 11 248 29M307 43Q345 11 383 43M136 277Q161 288 186 276" stroke="#FFF" stroke-width="14"/>
+  </g>
+  <use href="#ppEye" x="204" y="101"/><use href="#ppEye" x="336" y="101"/>
+  <ellipse cx="168" cy="131" rx="23" ry="13" fill="#FF9695"/><ellipse cx="372" cy="131" rx="23" ry="13" fill="#FF9695"/>
+  <path d="M240 116Q270 125 300 116C294 162 246 162 240 116Z" fill="#472341"/>
+  <path d="M251 141Q270 124 289 141Q271 159 251 141Z" fill="#FF7896"/>
+ </g>
+ <clipPath id="ppWindow"><rect x="97" y="168" width="386" height="275"/></clipPath>
+</defs></svg>
+
 <footer class="floor">
   <svg class="edge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c130-40 250-30 370 4s240 34 360 0 220-34 300-6 110 20 170 2v60H0z" fill="#0C7F96"/><path d="M0 74c130-34 240-24 360 2s240 26 370-4 220-20 290 0 110 12 180-2v30H0z" fill="#123A66"/></svg>
   <div class="wrap">
@@ -889,68 +1022,119 @@ svg{display:block}[hidden]{display:none!important}
 @keyframes et-grab{from{transform:translateY(22px) scale(.82);opacity:0}to{transform:none;opacity:1}}
 @keyframes et-bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-5px)}}
 @keyframes et-flutter{to{transform:rotate(12deg)}}
-/* Popcorn Machine: a private, local classroom name picker. */
-.pm-mode{background:radial-gradient(ellipse at 32% 40%,#FFF6D0 0,#FFD98B 50%,#FFA4A8 100%)}
-.pm-mode .stg{overflow:auto;align-items:stretch;justify-content:flex-start;padding:0 clamp(.75rem,2.5vw,2rem) 1rem}
-.pm-mode .pbar{gap:.6rem}
-.pm-main{width:min(100%,1320px);margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(.8rem,3vw,2.5rem);align-items:center;min-height:0;position:relative}
-.pm-machine{text-align:center;min-width:0;position:relative}
-.pm-illustration{position:relative;width:min(100%,630px);margin:0 auto;aspect-ratio:240/160;filter:drop-shadow(0 .5rem .25rem #8A3D442A)}
-.pm-illustration>svg{display:block;width:100%;height:100%;overflow:visible}
-.pm-kernels{position:absolute;left:24.8%;right:24.8%;top:35.5%;bottom:26%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px;overflow:hidden;padding:5px}
-.pm-kernel{display:inline-grid;place-items:center;max-width:94%;padding:.35em .65em;background:radial-gradient(circle at 38% 15%,#FFFDF2,#FFF2A8 74%,#F8CB68);border-radius:44% 51% 41% 46%;box-shadow:inset 0 2px #FFFFFFB5,0 2px #C78A3570;font:700 clamp(.62rem,1.4vw,1.06rem)/1.1 var(--read);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:none}
-.pm-kernels[data-popping="true"] .pm-kernel{animation:pm-bounce .36s ease-in-out infinite alternate;animation-delay:calc(var(--k)*-48ms)}
-@keyframes pm-bounce{from{transform:translateY(6px) rotate(-5deg)}to{transform:translateY(-12px) rotate(8deg)}}
-.pm-result{min-height:clamp(6rem,15vh,12rem);width:96%;margin:.3rem auto 0;padding:.5rem .6rem .8rem;border-radius:2.2rem;background:#FFF9E7;border:3px solid white;box-shadow:0 .35rem 0 #DB9A6B,0 .7rem 1.2rem #7D3A3422;display:grid;place-items:center;align-content:center;gap:.2rem}
-.pm-result small{font:700 clamp(.82rem,1.5vw,1.15rem)/1.2 var(--read);color:#673451}
-.pm-result strong{font:700 clamp(2rem,5.4vw,5rem)/1.11 var(--puff);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
-.pm-result[data-winner="true"]{background:linear-gradient(#FFFBDF,#FFE086);border-color:#FFF9E7}
-.pm-result[data-winner="true"] strong{animation:pm-winner .5s cubic-bezier(.16,1.35,.4,1)}
-@keyframes pm-winner{from{transform:scale(.48);opacity:.3}to{transform:scale(1);opacity:1}}
-.pm-fly{position:absolute;left:50%;top:49%;z-index:2;max-width:90%;pointer-events:none;font:700 clamp(.95rem,2.4vw,1.6rem)/1.2 var(--puff);padding:.65em 1.1em;background:radial-gradient(circle at 35% 15%,#FFFDF6,#FFE787 75%,#F1B74C);border:2px solid #FFF9DF;border-radius:46% 51% 43% 49%;box-shadow:0 .32rem #C18745;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pm-fly .68s cubic-bezier(.18,.72,.36,1) forwards}
-@keyframes pm-fly{0%{transform:translate(-50%,-50%) scale(.55);opacity:1}40%{transform:translate(-50%,-130%) scale(1.24) rotate(-7deg);opacity:1}100%{transform:translate(-50%,220%) scale(1.5);opacity:0}}
-
-.pm-panel{background:#FFFCF0;border:3px solid #fff;border-radius:2rem;padding:clamp(.75rem,2vw,1.5rem);box-shadow:0 .4rem 0 #DF9A67,0 .85rem 1.4rem #7D3A3422;min-width:0;display:flex;flex-direction:column;gap:.75rem}
-.pm-mode .pm-panel h3{font-size:clamp(1.35rem,2.4vw,2rem);text-align:left}
-.pm-panel p{font-size:.9rem;line-height:1.3}
-.pm-panel textarea,.pm-panel input,.pm-panel select{font:600 1rem/1.4 var(--read);color:var(--ink);border:2px solid #D8BDEF;border-radius:.9rem;background:white;padding:.55rem .7rem;max-width:100%;min-width:0;user-select:text;-webkit-user-select:text}
-.pm-panel textarea{width:100%;resize:vertical;min-height:5rem;max-height:12rem}
-.pm-panel label{font-weight:700}
-.pm-panel .btn{font-size:clamp(.83rem,1.6vw,1.15rem);min-height:44px;padding:.4rem .8rem;white-space:normal}
-.pm-panel button:disabled{opacity:.46;cursor:default;transform:none}
-.pm-setup,.pm-draw{display:flex;flex-direction:column;gap:.65rem}
-.pm-panel [hidden]{display:none!important}
-.pm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center}
-.pm-stats div{padding:.45rem .2rem;background:#F2E8FC;border-radius:.85rem;font-size:.78rem}
-.pm-stats b{display:block;font:700 clamp(1.2rem,3vw,1.8rem)/1.2 var(--puff)}
-.pm-stats div:first-child{background:#DDF8DB}.pm-stats div:nth-child(2){background:#FFE4AA}
-.pm-main .pm-pop{font-size:clamp(1.35rem,3vw,2.2rem);min-height:clamp(58px,9vh,90px);background:linear-gradient(#FF8F78,#E6454B);box-shadow:inset 0 .12rem #FFC6A5,0 .36rem 0 #A52C40,0 .6rem .8rem #A52C4030;color:white;text-shadow:0 .05em #9D2F3A}
-.pm-main .pm-pop:active:not(:disabled){transform:translateY(.2rem)}
-.pm-roster{max-height:clamp(5.5rem,22vh,13rem);overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;padding:.2rem;overscroll-behavior:contain}
-.pm-person{display:flex;align-items:center;gap:.4rem;background:#F4E9FD;border-radius:.7rem;padding:.36rem;min-width:0;font-size:.88rem}
-.pm-person input{width:1.15rem;height:1.15rem;accent-color:#6335A4;flex:none;margin:0}
-.pm-person span{overflow-wrap:anywhere;min-width:0}
-.pm-person[data-state="picked"]{background:#E3F5DE}.pm-person[data-state="absent"]{opacity:.55}
-.pm-saved{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:center}
-.pm-save-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
-.pm-settings{font-size:.83rem;border-top:1px dashed #D7BBA8;padding-top:.65rem}
-.pm-settings summary{cursor:pointer;font-weight:700}
-.pm-settings .pm-saved,.pm-settings .pm-save-row{margin-top:.55rem}
-.pm-msg{min-height:1.2em;color:#85415C}
-.pm-note{color:#68495C}
-.pm-mode #pm-full{flex:none}
-@media(max-width:720px),(max-aspect-ratio:10/9){
- .pm-main{grid-template-columns:minmax(0,1fr);gap:1rem;max-width:580px;align-items:start;margin:0 auto}
- .pm-illustration{width:min(80%,420px)}
- .pm-kernel{font-size:clamp(.6rem,2.7vw,.88rem)}
- .pm-result{min-height:5.5rem}.pm-result strong{font-size:clamp(1.85rem,8vw,3.8rem)}
- .pm-panel{padding:.85rem;gap:.5rem}
- .pm-roster{max-height:11rem}
- .pm-panel .btn{font-size:.98rem}
- .pm-mode .pbar h2{font-size:clamp(.92rem,4vw,1.35rem)}
+/* Popcorn Machine */
+.pm-mode{background:radial-gradient(ellipse at 55% 39%,#FFFBC1 4%,#FFDD76 55%,#FFAC35 100%)}
+.pm-mode::before{background:repeating-conic-gradient(at 50% 44%,#FFFBE03D 0 8deg,transparent 8deg 17deg);-webkit-mask-image:radial-gradient(ellipse,#000 5%,transparent 84%);mask-image:radial-gradient(ellipse,#000 5%,transparent 84%)}
+.pm-mode::after{content:"";position:absolute;z-index:0;bottom:-7%;width:115%;height:20%;background:linear-gradient(#FFA244,#FF6B59);border-top:5px solid #FFBF57;border-radius:50% 50% 0 0;pointer-events:none}
+.pm-mode .pbar{gap:0}
+.pm-mode #ptitle{padding:0 .72rem}
+.pm-mode #pm-full{margin-right:.69rem}
+.pm-mode .stg{z-index:1}
+.pp-board{--u:min(1vw,calc(var(--h)*1.88));position:absolute;top:0;bottom:0;left:0;right:0;display:grid;grid-template-columns:48% 52%;grid-template-rows:16% 51% 33%;place-items:center}
+.pp-sky{position:absolute;bottom:0;left:0;width:100%;height:100%;opacity:.8;pointer-events:none}
+.pp-cabinet{grid-column:1;grid-row:1/4;position:relative;width:100%;height:98%;left:.75vw;cursor:pointer;touch-action:manipulation}
+.pp-machine{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .55rem .28rem #97223A32)}
+.pp-lists,.pp-winner,.pp-controls{position:relative;grid-column:2;right:1.25vw}
+.pp-lists{grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(var(--u)*1.1);width:calc(var(--u)*39)}
+.pp-lists.pp-saved{grid-template-columns:minmax(0,1fr) auto auto}
+.pp-board .btn{gap:0;white-space:nowrap;min-height:44px;border-radius:3em;padding:.66em 1em .74em;font-size:clamp(.94rem,calc(var(--u)*1.53),2.4rem)}
+.pp-board .btn svg{stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-right:.36em;height:1.12em;width:1.12em}
+.pp-board .btn:disabled,.pp-board select:disabled{cursor:default}
+.pp-board .btn:disabled{opacity:.62}
+.pp-choose{position:relative;min-width:0;cursor:pointer}
+.pp-choose select{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;font:700 1rem var(--read);cursor:pointer}
+.pp-choose:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.pp-choose span{overflow:hidden;text-overflow:ellipsis;padding:.1em 0}
+.pp-board .pp-choose svg:last-of-type{margin:0 0 0 .46em;width:.94em}
+.pp-saved .pp-add{padding:.6em;min-width:44px}
+.pp-saved .pp-add svg{margin-right:0}
+.pp-board .pp-add{background:linear-gradient(#71F8CB,#35D5B1 63%,#17C0A0);--e:#008981}
+.pp-winner{grid-row:2;width:calc(var(--u)*41);height:calc(var(--u)*26.42);align-self:center;pointer-events:none}
+.pp-winner svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .65rem .28rem #9A49243D)}
+.pp-name{position:absolute;top:44.8%;left:13.7%;width:72.6%;height:34.8%;text-align:center;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;font:700 2.8rem/1.05 var(--puff);color:#371E67;text-shadow:0 .05em #FFDA80;padding:0 .07em}
+.pp-controls{grid-row:3;width:calc(var(--u)*44);display:grid;justify-items:center;align-self:start;row-gap:calc(var(--u)*2.05)}
+.pp-board .pp-draw{background:linear-gradient(#854FDF,#5024AB 52%,#34136E);box-shadow:inset 0 .11em .09em #FFFFFF73,0 .17em 0 #210B4D,0 .36em .39em #7E3A334F;font-size:clamp(1.8rem,calc(var(--u)*3.85),6rem);padding:.36em 1.2em .44em;min-width:61%;transition:transform .15s}
+.pp-board .pp-draw svg{stroke:none;fill:initial;width:1.14em;height:1.14em;margin-right:.25em}
+.pp-board .pp-draw:enabled:active{transform:translateY(.12em);box-shadow:inset 0 .11em .09em #FFFFFF73,0 .05em 0 #210B4D}
+.pp-board .pp-draw:disabled{opacity:1}
+.pp-actions{width:100%;display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;gap:.35em}
+.pp-actions .btn{font-size:clamp(.94rem,calc(var(--u)*1.46),2rem);padding:.66em .75em .73em}
+.pp-count{font:700 clamp(.9rem,calc(var(--u)*1.45),2.25rem)/1.2 var(--read);text-align:center}
+.pp-fly{position:absolute;top:0;left:0;width:min(17vw,27vh);overflow:visible;z-index:2;pointer-events:none;filter:drop-shadow(.2rem .4rem .28rem #9D4D284D)}
+.pp-cover{position:fixed;grid-template-columns:minmax(0,1fr);z-index:8;left:0;right:0;top:0;bottom:0;background:#210C416B;display:grid;place-items:center;padding:1rem;overflow:auto}
+.pp-dialog{overflow-wrap:anywhere;background:linear-gradient(#FFFDFB,#FFF3CE);width:min(32rem,100%);max-height:calc(100vh - 2.7rem);max-height:calc(100dvh - 2.7rem);overflow:auto;overscroll-behavior:contain;padding:1.32rem 1.55rem 1.8rem;box-shadow:0 .42rem #E09B4E,0 1.25rem 2rem #42194557;border-radius:2rem}
+.pm-mode .pp-dialog h3{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.8rem}
+.pp-form label{font:700 1rem/1.4 var(--read);display:block;margin-top:.7rem}
+.pp-form input:not([type=checkbox]),.pp-form textarea{background:#FFF;color:#25164A;user-select:text;-webkit-user-select:text;width:100%;margin-top:.23rem;display:block;font:400 max(16px,1rem)/1.35 var(--read);border:2px solid #CABAF0;border-radius:.95rem;padding:.62em .85em;box-shadow:inset 0 .13rem .25rem #4E297520}
+.pp-form textarea{resize:vertical;min-height:5em;height:clamp(6.25rem,23vh,13rem)}
+.pp-form input:focus,.pp-form textarea:focus{outline:3px solid #7347C4;outline-offset:0}
+.pp-form .pp-remember{display:flex;align-items:center;min-height:2.25rem;cursor:pointer}
+.pp-remember input{width:1.33em;height:1.33em;margin:0 .52em 0 0;accent-color:#5325AC;font-size:1rem}
+.pp-form small{display:block;font-size:.86rem;margin-top:.2rem;color:#5B4778}
+.pp-error{color:#AE163B;font-size:.95rem;font-weight:700;margin-top:.55rem}
+.pp-buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:.6rem}
+.pp-buttons .btn{padding:.55em 1.02em .64em;font:700 1rem/1.2 var(--read);margin:.6rem 0 0 .7rem;min-height:44px}
+.pp-buttons .pp-delete,.pp-buttons .pp-all{background:none;box-shadow:none;margin-right:auto;margin-left:0;color:#AE163B;padding-left:0;text-decoration:underline;text-underline-offset:.15em}
+.pp-buttons .pp-all{color:#502294}
+.pp-stats{display:block;text-align:center;margin-top:.65rem;font-weight:700;color:#5325AC}
+.pp-form .pp-forget{font:700 .91rem var(--read);color:#AE163B;text-decoration:underline;margin-top:1.1rem;padding:.55em 0}
+.pp-pupils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.56rem;margin:.85rem .2rem;max-height:43vh;overflow:auto;padding:.25rem}
+.pp-pupils button{padding:.58rem .38rem;min-height:44px;font:700 1rem/1.3 var(--read);background:#BEF8D9;border:.13rem solid #79DBAC;border-radius:1rem;overflow-wrap:anywhere}
+.pp-pupils [aria-pressed=true]{color:#922039;background:#FFDDE1;text-decoration:line-through;border-color:#FF8292}
+.pp-hot .pp-hop{animation:pp-jump var(--dt) var(--delay) ease-in-out infinite alternate}
+.pp-hot .pp-cabinet{animation:pp-rattle .15s linear infinite alternate}
+.pp-hot .pp-winner{animation:pp-wait .36s ease-in-out infinite alternate}
+.pp-won .pp-winner{animation:pp-grow .52s cubic-bezier(.22,1.58,.48,1) both}
+@keyframes pp-rattle{0%{transform:rotate(-.52deg)}100%{transform:rotate(.52deg)}}
+@keyframes pp-wait{0%{transform:scale(.92)}100%{transform:scale(.99)}}
+@keyframes pp-jump{0%{transform:translate(0) rotate(-10deg)}50%{transform:translate(calc(var(--dx)*.48),calc(var(--dy)*-.92)) rotate(18deg)}100%{transform:translate(var(--dx),calc(var(--dy)*-.3)) rotate(-8deg)}}
+@keyframes pp-grow{0%{transform:scale(.55) rotate(-6deg)}100%{transform:scale(1) rotate(0)}}
+@media(max-aspect-ratio:11/10){
+ .pp-board{--u:min(1.75vw,calc(var(--h)*.94));grid-template-columns:100%;grid-template-rows:11% 42% 27% 20%}
+ .pp-lists,.pp-winner,.pp-controls,.pp-cabinet{grid-column:1;left:0;right:0}
+ .pp-lists{grid-row:1;width:min(93vw,31rem);gap:.65rem}
+ .pp-cabinet{grid-row:2;height:100%;width:100%}
+ .pp-winner{grid-row:3;align-self:center;width:calc(var(--u)*43);height:calc(var(--u)*27.7)}
+ .pp-controls{grid-row:4;align-self:center;width:min(94vw,34rem);row-gap:clamp(.86rem,calc(var(--h)*2),1.8rem);padding-bottom:calc(var(--h)*1.4)}
+ .pp-actions .btn{padding:.6em .72em .68em}
+ .pp-board .pp-draw{padding:.35em 1.16em .42em}
+ .pp-count{font-size:clamp(.84rem,3vw,1.19rem)}
 }
-@media(prefers-reduced-motion:reduce){.pm-kernels[data-popping="true"] .pm-kernel,.pm-result[data-winner="true"] strong{animation:none}}
-
+@media(max-width:550px){
+ .pm-mode #ptitle{font-size:clamp(.98rem,4.4vw,1.4rem);padding:0 .5rem}
+ .pm-mode #pm-full{margin-right:.42rem}
+ .pm-mode .pbar .tool{min-width:42px;min-height:42px;width:2.68rem;height:2.68rem}
+ .pp-dialog{padding:1.15rem 1rem 1.46rem}
+ .pp-buttons .btn{padding:.61em .87em}
+ .pp-buttons .pp-all,.pp-buttons .pp-delete{padding-left:0}
+}
+@media(max-width:395px){
+ .pp-board .btn:not(.pp-draw){font-size:.87rem;padding:.55em .62em .65em}
+ .pp-actions{gap:.16rem}
+ .pp-board .pp-actions .btn svg,.pp-board .pp-edit svg{display:none}
+ .pp-buttons .btn{font-size:.9rem;margin-left:.5rem}
+ .pp-buttons .pp-delete,.pp-buttons .pp-all{margin-left:0;padding-right:0}
+ .pp-count{font-size:.81rem}
+}
+@media(max-height:670px) and (max-aspect-ratio:11/10){
+ .pp-board{grid-template-rows:13% 36% 27% 24%}
+ .pp-board .pp-draw{font-size:1.5rem;min-height:40px;padding:.29em 1em .38em}
+ .pp-board .btn:not(.pp-draw){min-height:38px}
+ .pp-controls{row-gap:.83rem;padding-bottom:0}
+}
+@media(max-height:505px) and (min-aspect-ratio:11/10){
+ .pm-mode .pbar{padding-top:.25rem;padding-bottom:.25rem}
+ .pm-mode .pbar .tool{min-width:40px;min-height:40px}
+ .pm-mode #ptitle{font-size:1.4rem}
+ .pp-board{grid-template-rows:19% 48% 33%}
+ .pp-lists,.pp-controls{width:47vw}
+ .pp-board .btn:not(.pp-draw){min-height:35px;padding:.48em .71em .54em;font-size:1.1rem}
+ .pp-board .pp-draw{min-height:37px;padding:.25em 1.2em .34em}
+ .pp-count{font-size:1.04rem}
+ .pp-winner{width:calc(var(--u)*37);height:calc(var(--u)*23.84)}
+ .pp-actions .btn svg{display:none}
+ .pp-dialog{width:min(100%,40rem)}
+}
 
 </style>
 <div class="trip" id="trip" role="dialog" aria-modal="true" aria-labelledby="tripT" hidden>
@@ -1076,29 +1260,21 @@ const T=(x,y,s,t,f="#fff",r=0)=>`<text x="${x}" y="${y}" text-anchor="middle" fo
 const wheel=(x,y,r=11)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${I}"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="#FFC62B"/>`;
 const sock=(x,c,d)=>`<g transform="translate(${x} 36)"><path d="M0 0h34v46q0 8 8 12l14 7q12 8 2 20-5 5-14 3L12 79Q0 74 0 60z" fill="${c}"/><path d="M0 0h34v13H0z" fill="#fff"/>${d}<rect x="12" y="-14" width="9" height="22" rx="4" fill="#FF7A2F"/></g>`;
 const ART={
-popcorn:`<g>
- <ellipse cx="122" cy="151" rx="91" ry="8" fill="#A84B532C"/>
- <rect x="55" y="19" width="130" height="120" rx="13" fill="#963B4B"/>
- <rect x="51" y="23" width="128" height="111" rx="12" fill="#F25B59"/>
- <rect x="58" y="38" width="114" height="83" rx="6" fill="#A7ECEC" stroke="#FFF7D6" stroke-width="4"/>
- <path d="M61 42h107v76H61z" fill="#FFF9D9" opacity=".72"/>
- <path d="M62 42h15l-15 55zm93 0h13v36l-13-11z" fill="#fff" opacity=".7"/>
- <path d="M52 125h123l12 17q3 8-7 8H48q-8 0-6-7z" fill="#B8324B"/>
- <path d="M49 126h132l6 13H43z" fill="#FF7469"/>
- <rect x="56" y="127" width="112" height="12" rx="5" fill="#FFF2C5"/>
- <path d="M46 29q-4-8 3-14L62 5h115l13 10q8 7 3 14z" fill="#B8314C"/>
- <path d="M48 24 64 7h111l17 17z" fill="#FF7667"/>
- <rect x="44" y="22" width="153" height="17" rx="7" fill="#F04C54"/>
- <rect x="74" y="7" width="93" height="24" rx="10" fill="#FFF0A2" stroke="#E79D44" stroke-width="2"/>
- <text x="120" y="24" text-anchor="middle" fill="#AD3550" font-family="DynaPuff,sans-serif" font-size="15" font-weight="700">POP!</text>
- <path d="M51 41h6v81h-6zm130 0h6v80h-6z" fill="#D43E4C"/>
- <circle cx="182" cy="132" r="5" fill="#3CB595" stroke="#FFF2B0" stroke-width="2"/>
- <g fill="#FFE89B" stroke="#F1BC58" stroke-width="1.2">
-  ${[[68,105],[83,114],[98,112],[116,116],[137,113],[153,111],[166,104],[73,96],[158,95]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cx="-4" cy="0" r="5"/><circle cx="3" cy="-3" r="6"/><circle cx="6" cy="3" r="5"/><circle cy="4" r="5"/></g>`).join("")}
+popcorn:`<g style="filter:drop-shadow(0 4px 3px #51255447)">
+ <g transform="translate(9 -17) scale(.29)">
+  <use href="#ppCabinet"/>
+  <use href="#ppKernel" transform="translate(175 291) rotate(-15) scale(1.2)"/>
+  <use href="#ppPuff" transform="translate(299 240) rotate(20) scale(1.32)"/>
+  <use href="#ppPuff" transform="translate(383 376) rotate(-21) scale(2.28)"/>
+  <use href="#ppPuff" transform="translate(172 394) rotate(12) scale(2.06)"/>
+  <use href="#ppPuff" transform="translate(274 395) rotate(-10) scale(1.74)"/>
+  <use href="#ppCase"/>
  </g>
- <g transform="translate(25 70) rotate(-19)"><path d="M-11 0h22l-3 24h-16z" fill="#FFF6D3"/><path d="M-11 3h5l2 21h-4zm11-3h5L4 24H0z" fill="#FF615B"/><g fill="#FFE89B" stroke="#EDB846" stroke-width="1"><circle cy="-3" r="7"/><circle cx="-7" cy="-4" r="6"/><circle cx="7" cy="-5" r="6"/><circle cx="2" cy="-10" r="7"/></g></g>
- <g transform="translate(211 49) rotate(18)" fill="#FFE89B" stroke="#F1BC58"><circle cx="-4" cy="0" r="6"/><circle cx="3" cy="-4" r="7"/><circle cx="8" cy="3" r="6"/><circle cy="6" r="6"/></g>
- </g>`,
+ <use href="#ppCloud" transform="translate(104 65) rotate(7 65 44) scale(.253)"/>
+ <text x="173" y="130" fill="#432366" text-anchor="middle" font-family="DynaPuff,sans-serif" font-size="19" font-weight="700">Pop!</text>
+ <use href="#ppStar" transform="translate(218 54) rotate(18) scale(.56)"/>
+ <use href="#ppPuff" transform="translate(189 14) rotate(-14) scale(.45)"/>
+</g>`,
 egg:`<g transform="translate(17 -20) scale(.343)" style="filter:drop-shadow(0 6px 4px #51255444)">
  <use href="#etNestBack"/><use href="#etRest"/><use href="#etNestFront"/>
  <use href="#etClock" transform="translate(493 386) rotate(13) scale(1.88)"/>
@@ -1394,120 +1570,372 @@ function choose(g,box,opts,right,done){let miss=0;box.innerHTML=opts.map(o=>`<bu
 /* ==================== the activities ==================== */
 const APPS={};
 
-/* Popcorn Machine – names are kept in this session unless a teacher explicitly saves a class. */
+/* Popcorn Machine. Rosters stay in memory unless this browser is explicitly chosen for saving. */
+let popBook;
 APPS["popcorn-machine"]=g=>{
  const key="e4f-popcorn-classes-v1";
- const readSaved=()=>{try{const entries=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(entries)?entries.filter(x=>x&&typeof x.label==="string"&&Array.isArray(x.names)&&x.names.every(n=>typeof n==="string")):[]}catch(e){return []}};
- let saved=readSaved(),roster=[],picked=[],absent=new Set(),busy=false,phase="setup";
- g.html(`<div class="pm-main">
-   <section class="pm-machine" aria-label="Popcorn machine">
-     <div class="pm-illustration"><svg viewBox="0 0 240 160" aria-hidden="true">${ART.popcorn}</svg><div class="pm-kernels" aria-hidden="true" data-popping="false"></div></div>
-     <div class="pm-result" data-winner="false"><small id="pm-result-label">Who will pop?</small><strong id="pm-winner" role="status" aria-live="polite" aria-atomic="true">Ready?</strong></div>
-   </section>
-   <section class="pm-panel">
-    <div class="pm-setup">
-     <h3>Add your class</h3><p lang="tr">Her satıra bir isim veya baş harf yaz. Aynı isimler varsa ayırt etmek için soyadı baş harfi ekle.</p>
-     <label for="pm-names">Names / İsimler</label>
-     <textarea id="pm-names" rows="5" placeholder="Ada&#10;Deniz&#10;Ece" spellcheck="false" autocomplete="off"></textarea>
-     <button class="btn dark pm-start">Start drawing</button>
-     <p class="pm-note" lang="tr">İsimler varsayılan olarak yalnızca bu oturumda kalır. Ortak tahtada isim yerine baş harf kullanabilirsin.</p>
-    </div>
-    <div class="pm-draw" hidden>
-     <div class="pm-stats"><div><b id="pm-left">0</b>Remaining</div><div><b id="pm-done">0</b>Picked</div><div><b id="pm-absent">0</b>Absent</div></div>
-     <button class="btn pm-pop">Pop a name!</button>
-     <div class="row"><button class="btn pm-reset">Reset round</button><button class="btn pm-edit">Edit names</button><button class="btn pm-clear">Clear list</button></div>
-     <p class="pm-note" lang="tr">Gelmemiş öğrencilerin işaretini kaldır. Her öğrenci bir kez seçilir.</p>
-     <div class="pm-roster" role="group" aria-label="Mark pupils present"></div>
-    </div>
-    <p class="pm-msg" role="status" aria-live="polite" lang="tr"></p>
-    <details class="pm-settings"><summary>Class lists / Bu cihazdaki listeler (isteğe bağlı)</summary>
-      <p class="pm-note" lang="tr">Yalnızca kişisel veya güvenilir bir cihazda kaydet. Kaydedilen listeler bu tarayıcıda kalır; internete gönderilmez.</p>
-      <div class="pm-saved"><select class="pm-select" aria-label="Saved class"></select><button class="btn pm-load">Load</button></div>
-      <div class="pm-save-row"><input class="pm-class" maxlength="48" aria-label="Class label" placeholder="2/A"><button class="btn pm-save">Save list</button></div>
-      <div class="row" style="margin-top:.5rem"><button class="btn pm-delete">Delete saved list</button><button class="btn pm-delete-all">Delete all saved lists</button></div>
-    </details>
-   </section>
- </div>`);
- const main=g.$(".pm-main"),form=g.$(".pm-setup"),draw=g.$(".pm-draw"),names=g.$("#pm-names"),msg=g.$(".pm-msg"),kernels=g.$(".pm-kernels"),result=g.$(".pm-result"),winner=g.$("#pm-winner"),label=g.$("#pm-result-label"),pop=g.$(".pm-pop"),list=g.$(".pm-roster"),select=g.$(".pm-select"),className=g.$(".pm-class");
- const settings=g.$(".pm-settings");
- const say=t=>{msg.textContent=t};
- const parse=()=>{
-  const entries=names.value.split(/\r?\n/).map(n=>n.trim()).filter(Boolean);
-  const found=new Set(),dupes=new Set();
-  for(const n of entries){const k=n.normalize("NFC").toLocaleLowerCase("tr-TR");if(found.has(k))dupes.add(n);found.add(k)}
-  if(!entries.length){say("En az bir isim yaz.");return null}
-  if(dupes.size){say("Aynı isimler için farklı bir baş harf ekle: "+[...dupes].join(", "));return null}
-  if(entries.length>150||entries.some(n=>n.length>80)){say("En fazla 150 isim; her isim en fazla 80 karakter.");return null}
-  return entries
+ const norm=s=>s.trim().normalize("NFC").replace(/\s+/g," ");
+ const fold=s=>norm(s).toLocaleLowerCase("tr");
+ const example={title:"Örnek sınıf",names:["Zeynep","Ali","Deniz","Mert","İpek","Ege","Elif","Can","Duru","Eren","Ada","Melis"]};
+ if(!popBook){
+  const lists=[example];
+  try{
+   const saved=JSON.parse(localStorage.getItem(key)||"[]");
+   for(const item of saved){
+    if(typeof item.label==="string"&&Array.isArray(item.names)&&item.names.length&&item.names.every(n=>typeof n==="string"))
+     lists.push({title:item.label,names:item.names,keep:true});
+   }
+  }catch(e){/* Private browsing can block storage. */}
+  popBook={lists,current:0};
+ }
+ const book=popBook,lists=book.lists;
+ const current=()=>lists[book.current];
+ function saveLists(next){
+  try{
+   const saved=next.filter(c=>c.keep).map(c=>({label:c.title,names:c.names}));
+   if(saved.length)localStorage.setItem(key,JSON.stringify(saved));
+   else localStorage.removeItem(key);
+   return true;
+  }catch(e){return false}
+ }
+ function roster(){
+  const c=current(),today=new Date().toDateString();
+  if(c.day!==today){c.day=today;c.out=new Set();c.picks=[]}
+  return c;
+ }
+ const eligible=c=>c.names.filter(n=>!c.out.has(n)&&!c.picks.includes(n));
+ g.html(`<div class="pp-board">
+ <svg class="pp-sky" aria-hidden="true" viewBox="0 0 1400 740" preserveAspectRatio="none">
+  <use href="#ppShine" x="82" y="188"/><use href="#ppShine" x="652" y="126"/>
+  <use href="#ppShine" x="1331" y="448"/><use href="#ppShine" x="704" y="550"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+   <path stroke="#FF7967" d="M26 354l15 14M555 54l-7 16M1303 169l12-16M869 681l-12-16"/>
+   <path stroke="#13BEB4" d="M103 83l14 16M1374 565l-6 20M652 359l10-15M462 668l9-15"/>
+   <path stroke="#A26AF6" d="M1242 628l-17 11M99 583l-17-9M759 211l9 16"/>
+  </g>
+ </svg>
+ <div class="pp-cabinet">
+  <svg class="pp-machine" viewBox="0 0 580 630" aria-hidden="true" focusable="false">
+   <use href="#ppCabinet"/>
+   <g class="pp-grains" clip-path="url(#ppWindow)"></g>
+   <use href="#ppCase"/>
+  </svg>
+ </div>
+ <div class="pp-lists" lang="tr">
+  <label class="pp-choose btn">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 20v-2q0-5 7-5t7 5v2m0-16q6 3 0 7m2 3q4 1 4 6"/></svg>
+   <span></span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+   <select aria-label="Sınıf seç"></select>
+  </label>
+  <button class="btn pp-edit" hidden>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L17 3q1-1 3 1t1 3L8 20l-5 1ZM14 6l4 4"/></svg>Düzenle
+  </button>
+  <button class="btn pp-add" aria-label="Sınıf ekle" title="Sınıf ekle">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>Sınıf ekle</span>
+  </button>
+ </div>
+ <div class="pp-winner">
+  <svg viewBox="0 0 540 348" aria-hidden="true">
+   <use href="#ppCloud"/>
+   <use href="#ppStar" transform="translate(45 63) rotate(-17) scale(1.2)"/>
+   <use href="#ppStar" transform="translate(491 275) rotate(18) scale(1.12)"/>
+   <use href="#ppShine" transform="translate(484 31) scale(.72)"/>
+   <use href="#ppShine" transform="translate(63 293) scale(.8)"/>
+  </svg>
+  <div class="pp-name" role="status" aria-atomic="true" dir="auto"></div>
+ </div>
+ <div class="pp-controls" lang="tr">
+  <button class="btn dark pp-draw" lang="en"><svg aria-hidden="true" viewBox="0 0 90 84"><use href="#ppPuff" transform="translate(46 44) rotate(-14)"/></svg><span>Pop!</span></button>
+  <div class="pp-actions">
+   <button class="btn pp-roll"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="4"/><path d="M2 20v-1q0-6 6-6 5 0 6 5m0-8 3 3 5-6"/></svg>Yoklama</button>
+   <b class="pp-count"></b>
+   <button class="btn pp-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v7h7"/></svg>Yeni tur</button>
+  </div>
+ </div>
+ <svg class="pp-fly" viewBox="-45 -45 90 90" aria-hidden="true" hidden><use href="#ppPuff"/></svg>
+</div>
+<div class="pp-cover" lang="tr" hidden>
+ <div class="pp-dialog" role="dialog" aria-modal="true" aria-labelledby="pp-heading">
+  <h3 id="pp-heading"></h3>
+  <form class="pp-form" autocomplete="off" hidden>
+   <label>Sınıf adı<input name="className" maxlength="48" placeholder="Örn. 2/F" dir="auto"></label>
+   <label>Öğrenci isimleri<textarea name="names" rows="5" placeholder="Her satıra bir isim yaz veya listeyi buraya yapıştır." required spellcheck="false"></textarea></label>
+   <small>İsimleri satır sonu veya virgülle ayırabilirsin.</small>
+   <label class="pp-remember"><input type="checkbox" name="keep"> Bu tarayıcıda hatırla</label>
+   <small class="pp-privacy"></small>
+   <p class="pp-error" role="alert"></p>
+   <div class="pp-buttons">
+    <button type="button" class="btn pp-delete">Sınıfı sil</button>
+    <button type="button" class="btn pp-cancel">İptal</button>
+    <button type="submit" class="btn dark">Kaydet</button>
+   </div>
+   <button type="button" class="pp-forget" hidden>Tüm kayıtlı sınıfları sil</button>
+  </form>
+  <div class="pp-checklist" hidden>
+   <p>Bugün gelmeyenleri işaretle. Seçime katılmaları için tekrar dokun.</p>
+   <span class="pp-stats" role="status"></span>
+   <div class="pp-pupils"></div>
+   <div class="pp-buttons">
+    <button class="pp-all btn">Herkes burada</button>
+    <button class="btn pp-cancel">İptal</button>
+    <button class="btn dark pp-apply">Tamam</button>
+   </div>
+  </div>
+  <div class="pp-confirm" hidden>
+   <p></p>
+   <div class="pp-buttons"><button class="btn pp-no">Vazgeç</button><button class="btn dark pp-yes"></button></div>
+  </div>
+ </div>
+</div>
+`);
+ const find=s=>g.$(".pp-"+s);
+ const board=find("board"),display=find("name"),bubble=find("winner"),grains=find("grains"),fly=find("fly");
+ const pop=find("draw"),roll=find("roll"),reset=find("reset"),add=find("add"),edit=find("edit");
+ const select=g.$(".pp-choose select"),bar=play.querySelector(".pbar");
+ const full=$("full").cloneNode(true),expand=full.innerHTML;
+ full.id="pm-full";
+ const syncFull=()=>{
+  const on=document.fullscreenElement||document.webkitFullscreenElement;
+  full.innerHTML=on?'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5V13H5M19 5V13H27M5 19H13V27M27 19H19V27"/></svg>':expand;
+  full.title=on?"Tam ekrandan çık":"Tam ekran";
+  full.setAttribute("aria-label",on?"Exit full screen":"Full screen");
  };
- const remaining=()=>roster.filter(n=>!absent.has(n)&&!picked.includes(n));
- const showResult=(name="Ready?",won=false,subtitle="Who will pop?")=>{winner.textContent=name;label.textContent=subtitle;result.dataset.winner=String(won)};
- function paintKernels(){
-  const pool=remaining(),visible=pool.length>12?mix(pool).slice(0,12):pool;
-  kernels.replaceChildren();
-  visible.forEach((n,i)=>{const e=document.createElement("span");e.className="pm-kernel";e.textContent=n;e.style.setProperty("--k",i);kernels.append(e)});
-  if(pool.length>12){const e=document.createElement("span");e.className="pm-kernel";e.textContent="+"+(pool.length-12);kernels.append(e)}
+ if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen){
+  bar.insertBefore(full,$("psound"));full.onclick=()=>$("full").click();syncFull();
+  document.addEventListener("fullscreenchange",syncFull);
+  document.addEventListener("webkitfullscreenchange",syncFull);
  }
- function sync(){
-  g.$("#pm-left").textContent=remaining().length;g.$("#pm-done").textContent=picked.length;g.$("#pm-absent").textContent=absent.size;
-  pop.disabled=busy||!remaining().length;
-  pop.textContent=busy?"Popping…":remaining().length?"Pop a name!":"Round complete!";
-  g.$$(".pm-reset,.pm-edit,.pm-clear,.pm-load,.pm-save,.pm-delete,.pm-delete-all").forEach(b=>b.disabled=busy);
-  list.querySelectorAll("input").forEach(e=>e.disabled=busy);
-  paintKernels();
+ let busy=false,animation=null;
+ function fitName(){
+  let size=Math.floor(display.clientHeight*.72);
+  display.style.fontSize=size+"px";
+  while(size>6&&(display.scrollWidth>display.clientWidth+1||display.scrollHeight>display.clientHeight+1)){
+   size=Math.floor(size*.93);
+   display.style.fontSize=size+"px";
+  }
  }
- function renderRoster(){
-  list.replaceChildren();
-  roster.forEach(n=>{
-   const row=document.createElement("label"),check=document.createElement("input"),text=document.createElement("span");
-   row.className="pm-person";row.dataset.state=absent.has(n)?"absent":picked.includes(n)?"picked":"present";
-   check.type="checkbox";check.checked=!absent.has(n);check.setAttribute("aria-label",n+" present");
-   text.textContent=(picked.includes(n)?"✓ ":"")+n;
-   check.onchange=()=>{if(check.checked)absent.delete(n);else absent.add(n);row.dataset.state=absent.has(n)?"absent":picked.includes(n)?"picked":"present";sync();say("")};
-   row.append(check,text);list.append(row)
-  });
-  sync()
+ function showName(text){
+  display.textContent=text;
+  display.style.whiteSpace=text.length<=12?"nowrap":"normal";
+  fitName();
  }
- function start(entries){
-  roster=entries.slice();picked=[];absent=new Set();phase="draw";form.hidden=true;draw.hidden=false;settings.open=false;showResult();say("");renderRoster();pop.focus({preventScroll:true})
+ g.size=fitName;
+ if(document.fonts)document.fonts.ready.then(()=>{if(g.live)fitName()});
+ // Pack the names into the glass. Scale both the kernel and its label with the class size.
+ function fillGlass(names){
+  const n=names.length;
+  if(!n){
+   grains.innerHTML=Array.from({length:8},(_,i)=>`<use href="#ppPuff" transform="translate(${145+95*(i%4)} ${410-70*Math.floor(i/4)}) rotate(${i*34}) scale(1.4)"/>`).join("");
+   return;
+  }
+  const cols=Math.min(n,Math.ceil(Math.sqrt(n*.94))),rows=Math.ceil(n/cols);
+  const step=Math.min(123,378/cols,250/rows*1.53),height=step/1.53;
+  grains.innerHTML=names.map((name,i)=>{
+   const row=Math.floor(i/cols),count=Math.min(cols,n-row*cols);
+   const x=290+(i%cols-(count-1)/2)*step,y=440-(row+.5)*height;
+   const angle=(i*79%13)-6,label=name.length>12?name.slice(0,11)+"…":name;
+   const font=Math.min(23,137/label.length);
+   return `<g transform="translate(${x} ${y})"><g class="pp-hop" style="--dy:${Math.max(12,(y-199)*(.46+Math.random()*.44))}px;--dx:${(290-x)*.46}px;--dt:${.34+Math.random()*.24}s;--delay:${-Math.random()*.5}s">
+    <g transform="rotate(${angle}) scale(${step/105} ${height/69})">
+     <use href="#ppKernel"/><text y="1" font-size="${font}" text-anchor="middle" dominant-baseline="middle" font-weight="700" fill="#482345">${esc(label)}</text>
+    </g></g></g>`;
+  }).join("");
  }
- g.$(".pm-start").onclick=()=>{const entries=parse();if(entries)start(entries)};
- pop.onclick=()=>{
-  if(busy)return;const pool=remaining();if(!pool.length)return;
-  const chosen=pool[Math.floor(Math.random()*pool.length)];
-  busy=true;result.dataset.winner="false";label.textContent="Pop, pop, pop!";winner.textContent="…";kernels.dataset.popping="true";sync();blip(340,680,.12);
-  if(!calm.matches){for(let i=0;i<5;i++)g.later(()=>blip(450+i*65,760+i*80,.08),160+i*185)}
+ function render(){
+  const c=roster(),remaining=eligible(c),demo=book.current===0,present=c.names.length-c.out.size;
+  select.innerHTML=lists.map((item,i)=>`<option value="${i}">${esc(item.title)}</option>`).join("");
+  select.value=String(book.current);
+  g.$(".pp-choose span").textContent=c.title;
+  edit.hidden=demo;g.$(".pp-add span").hidden=!demo;
+  find("lists").classList.toggle("pp-saved",!demo);
+  const last=c.picks[c.picks.length-1];
+  showName(!present?"Kimse yok":last||"Who’s next?");
+  fillGlass(remaining);
+  pop.querySelector("span").textContent=!present?"Yoklama":remaining.length?"Pop!":"Yeni tur";
+  find("count").textContent=!present?"0 kişi":remaining.length?remaining.length+" / "+present+" kaldı":"Tur bitti!";
+  roll.title=c.out.size?c.out.size+" kişi yok":"Yoklama";
+  for(const b of [pop,roll,reset,select,edit,add])b.disabled=false;
+  reset.disabled=!c.picks.length;
+ }
+ select.onchange=()=>{book.current=Number(select.value);render()};
+ function draw(){
+  if(busy)return;
+  const c=roster(),pool=eligible(c);
+  if(!pool.length){
+   if(c.out.size===c.names.length){attendance();return}
+   c.picks=[];render();return;
+  }
+  busy=true;
+  const index=Math.floor(Math.random()*pool.length),picked=pool[index];
+  for(const b of [pop,roll,reset,select,edit,add])b.disabled=true;
+  board.classList.remove("pp-won");
+  board.classList.add("pp-hot");
+  showName("…");
+  blip(205,600,.08);
+  function reveal(){
+   busy=false;
+   c.picks.push(picked);
+   fly.setAttribute("hidden","");
+   if(animation){animation.cancel();animation=null}
+   board.classList.remove("pp-hot");
+   board.classList.add("pp-won");
+   render();
+   blip(260,1250,.13);
+   burst(bubble,25);
+   pop.focus({preventScroll:true});
+  }
+  if(calm.matches){g.later(reveal,180);return}
+  [230,460,632,805,928,1030,1112].forEach((ms,i)=>g.later(()=>blip(170+i*24,520+i*38,.068),ms));
   g.later(()=>{
-   picked.push(chosen);busy=false;kernels.dataset.popping="false";showResult(chosen,true,"It's your turn!");renderRoster();burst(result,18);yay();
-   if(!calm.matches){const flying=document.createElement("span");flying.className="pm-fly";flying.textContent=chosen;flying.setAttribute("aria-hidden","true");g.$(".pm-illustration").append(flying);g.later(()=>flying.remove(),720)}
-   say(remaining().length?"":"Herkesin sırası tamamlandı. Yeni tur için Reset round.")
-  },calm.matches?50:1100)
- };
- g.$(".pm-reset").onclick=()=>{picked=[];showResult();renderRoster();say("Yeni tur başladı. Devamsızlık işaretleri korundu.")};
- g.$(".pm-edit").onclick=()=>{names.value=roster.join("\n");phase="setup";form.hidden=false;draw.hidden=true;say("Listeyi düzenleyip yeni tur başlatabilirsin.");names.focus()};
- g.$(".pm-clear").onclick=()=>{roster=[];picked=[];absent.clear();names.value="";phase="setup";form.hidden=false;draw.hidden=true;showResult();paintKernels();say("Oturum listesi temizlendi.");names.focus()};
- function persist(next){try{localStorage.setItem(key,JSON.stringify(next));saved=next;return true}catch(e){say("Bu tarayıcı listeleri kaydetmeye izin vermiyor.");return false}}
- function renderSaved(){
-  const value=select.value;select.replaceChildren(new Option("Saved classes…",""));
-  saved.forEach((item,i)=>select.add(new Option(item.label,String(i))));
-  if(value&&saved[Number(value)])select.value=value
+   const grain=grains.children[index]||grains;
+   const from=grain.getBoundingClientRect(),to=bubble.getBoundingClientRect();
+   const x=from.left+from.width/2-(to.left+to.width/2),y=from.top+from.height/2-(to.top+to.height/2);
+   if(grain!==grains)grain.style.visibility="hidden";
+   if(fly.animate){
+    fly.removeAttribute("hidden");
+    const here=fly.getBoundingClientRect(),tx=to.left+to.width/2-here.left-here.width/2,ty=to.top+to.height/2-here.top-here.height/2;
+    const pos=(a,b,scale,deg)=>({transform:`translate(${tx+a}px,${ty+b}px) scale(${scale}) rotate(${deg}deg)`});
+    animation=fly.animate([pos(x,y,.42,0),pos(x*.66,y*.62-to.height*.67,1.18,158),pos(0,0,1.65,360)],{duration:545,easing:"ease-in",fill:"forwards"});
+   }
+   blip(330,880,.12);
+  },1170);
+  g.later(reveal,1720);
  }
- g.$(".pm-save").onclick=()=>{
-  if(busy)return;const n=className.value.trim(),entries=phase==="setup"?parse():roster.slice();
-  if(!entries||!entries.length)return;if(!n){say("Sınıf listesine bir ad ver.");className.focus();return}
-  const old=saved.findIndex(x=>x.label===n);let next=saved.slice();
-  if(old!==-1){if(!confirm(n+" kayıtlı listesinin üzerine yazılsın mı?"))return;next[old]={label:n,names:entries}}else next.push({label:n,names:entries});
-  if(persist(next)){renderSaved();select.value=String(old!==-1?old:saved.length-1);say("Liste bu cihazda kaydedildi.")}
+ pop.onclick=draw;
+ find("cabinet").onclick=draw;
+ const shade=find("cover"),form=find("form"),checklist=find("checklist"),confirmBox=find("confirm");
+ const heading=g.$("#pp-heading"),error=find("error");
+ const title=form.elements.className,names=form.elements.names,keep=form.elements.keep;
+ let origin,editing=false,excluded,back,confirmAction;
+ function dialog(el,text){
+  if(shade.hidden)origin=document.activeElement;
+  shade.hidden=false;bar.inert=board.inert=true;
+  heading.textContent=text;
+  for(const view of [form,checklist,confirmBox])view.hidden=el!==view;
+  find("dialog").scrollTop=0;
+  if(el===form)title.focus();
+  else if(el===confirmBox)find("no").focus();
+  else find("apply").focus({preventScroll:true});
+ }
+ function close(){
+  shade.hidden=true;bar.inert=board.inert=false;
+  form.reset();error.textContent="";find("pupils").textContent="";
+  (origin&&origin.isConnected&&!origin.hidden&&!origin.disabled?origin:pop).focus({preventScroll:true});
+ }
+ function ask(text,message,action,fn,cancel=close){
+  back=cancel;confirmAction=fn;
+  g.$(".pp-confirm p").textContent=message;find("yes").textContent=action;
+  dialog(confirmBox,text);
+ }
+ find("no").onclick=()=>back();
+ find("yes").onclick=()=>confirmAction();
+ g.$$(".pp-cancel").forEach(b=>b.onclick=close);
+ shade.onkeydown=e=>{
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();if(confirmBox.hidden)close();else back()}
+  if(e.key==="Tab"){
+   const buttons=g.$$(".pp-cover input,.pp-cover textarea,.pp-cover button").filter(b=>b.offsetWidth&&!b.disabled);
+   const first=buttons[0],last=buttons[buttons.length-1];
+   if(e.shiftKey&&e.target===first){e.preventDefault();last.focus()}
+   if(!e.shiftKey&&e.target===last){e.preventDefault();first.focus()}
+  }
  };
- g.$(".pm-load").onclick=()=>{if(busy||select.value===""){say("Önce kayıtlı bir sınıf seç.");return}const x=saved[Number(select.value)];if(!x)return;if(roster.length&&phase==="draw"&&!confirm("Mevcut tur kapatılsın mı?"))return;names.value=x.names.join("\n");className.value=x.label;roster=[];picked=[];absent=new Set();phase="setup";form.hidden=false;draw.hidden=true;showResult();paintKernels();say("Liste yüklendi. Start drawing düğmesine dokun.");names.focus()};
- g.$(".pm-delete").onclick=()=>{if(busy||select.value===""){say("Önce silinecek sınıfı seç.");return}const idx=Number(select.value);if(saved[idx]&&confirm("Bu cihazdaki kayıtlı liste silinsin mi?")&&persist(saved.filter((_,i)=>i!==idx))){renderSaved();select.value="";say("Kayıtlı liste silindi.")}};
- g.$(".pm-delete-all").onclick=()=>{if(busy||!saved.length)return;if(confirm("Bu cihazdaki bütün kayıtlı sınıf listeleri silinsin mi?")){try{localStorage.removeItem(key);saved=[];renderSaved();say("Bütün kayıtlı listeler silindi.")}catch(e){say("Listeler silinemedi.")}}};
- const full=$("full").cloneNode(true);full.id="pm-full";
- if(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen){play.querySelector(".pbar").insertBefore(full,$("psound"));full.onclick=()=>$("full").click()}
- g.cleanup=()=>{full.remove();roster=[];picked=[];absent.clear();names.value="";kernels.replaceChildren()};
- renderSaved();paintKernels()
+ function privacy(){
+  find("privacy").textContent=keep.checked?"Bu tarayıcıyı kullananlar listeyi görebilir. İsimler sunucuya gönderilmez.":"Sayfayı yenileyince veya kapatınca bu liste silinir.";
+ }
+ keep.onchange=privacy;
+ function editor(change){
+  editing=change;
+  title.value=change?current().title:"";
+  names.value=change?current().names.join("\n"):"";
+  keep.checked=change&&!!current().keep;privacy();
+  find("forget").hidden=!change||lists.filter(c=>c.keep).length<2;
+  find("delete").hidden=!change;error.textContent="";
+  dialog(form,change?"Sınıfı düzenle":"Sınıf ekle");
+ }
+ add.onclick=()=>editor(false);edit.onclick=()=>editor(true);
+ function commitList(next,index,persist){
+  if(persist&&!saveLists(next)){
+   dialog(form,editing?"Sınıfı düzenle":"Sınıf ekle");
+   error.textContent="Tarayıcı kayıt yapamadı. Depolama izinlerini kontrol et.";return;
+  }
+  lists.splice(0,lists.length,...next);book.current=index;
+  close();render();
+ }
+ form.onsubmit=e=>{
+  e.preventDefault();
+  let label=norm(title.value);
+  const entries=editing&&names.value===current().names.join("\n")?current().names.slice():names.value.split(/[\n\r\t,;]+/).map(norm).filter(Boolean);
+  if(!label){
+   let i=1;while(lists.some(c=>c.title==="Sınıf "+i))i++;
+   label="Sınıf "+i;
+  }
+  if(lists.some((c,i)=>(!editing||i!==book.current)&&fold(c.title)===fold(label))){
+   error.textContent="Bu sınıf adı kullanılıyor. Farklı bir ad yaz.";title.focus();return;
+  }
+  if(!entries.length||entries.length>150||entries.some(s=>s.length>80)){
+   error.textContent="1–150 isim gir. Her isim en fazla 80 karakter olabilir.";names.focus();return;
+  }
+  const seen=new Set();
+  for(const name of entries){
+   if(seen.has(fold(name))){
+    error.textContent="“"+name+"” birden fazla kez yazılmış. Aynı isimli öğrencileri soyadı baş harfiyle ayır.";names.focus();return;
+   }
+   seen.add(fold(name));
+  }
+  const c=roster(),next=lists.slice();
+  const item={title:label,names:entries,keep:keep.checked};
+  if(editing){
+   item.day=c.day;
+   item.out=new Set(entries.filter(n=>c.out.has(n)));
+   item.picks=c.picks.filter(n=>entries.includes(n));
+   next[book.current]=item;
+  }else next.push(item);
+  commitList(next,editing?book.current:next.length-1,item.keep||(editing&&c.keep));
+ };
+ find("delete").onclick=()=>{
+  const c=current();
+  ask("Sınıf silinsin mi?",c.title+" listesindeki tüm isimler bu tarayıcıdan silinecek.","Sil",()=>{
+   commitList(lists.filter(s=>s!==c),0,c.keep);
+  },()=>dialog(form,"Sınıfı düzenle"));
+ };
+ find("forget").onclick=()=>{
+  ask("Kayıtlı sınıflar silinsin mi?","Bu tarayıcıya kaydedilmiş tüm sınıf listeleri kaldırılacak. Geçici listeler kalacak.","Tümünü sil",()=>{
+   commitList(lists.filter(s=>!s.keep),0,true);
+  },()=>dialog(form,"Sınıfı düzenle"));
+ };
+ function attendanceStats(){
+  const c=current();
+  find("stats").textContent=c.picks.length+" seçildi · "+excluded.size+" yok · "+c.names.filter(n=>!excluded.has(n)&&!c.picks.includes(n)).length+" kaldı";
+ }
+ function attendance(){
+  const c=roster();excluded=new Set(c.out);
+  attendanceStats();
+  find("pupils").innerHTML=c.names.map((n,i)=>`<button data-pupil="${i}" aria-pressed="${excluded.has(n)}">${c.picks.includes(n)?"✓ ":""}${esc(n)}</button>`).join("");
+  dialog(checklist,"Yoklama");
+ }
+ roll.onclick=attendance;
+ find("pupils").onclick=e=>{
+  const b=e.target.closest("[data-pupil]");if(!b)return;
+  const n=current().names[+b.dataset.pupil];
+  if(excluded.has(n))excluded.delete(n);else excluded.add(n);
+  b.setAttribute("aria-pressed",excluded.has(n));attendanceStats();
+ };
+ find("all").onclick=()=>{excluded.clear();attendanceStats();g.$$("[data-pupil]").forEach(b=>b.setAttribute("aria-pressed","false"))};
+ find("apply").onclick=()=>{roster().out=excluded;close();render()};
+ reset.onclick=()=>{
+  const c=roster(),start=()=>{c.picks=[];close();render()};
+  if(eligible(c).length)ask("Yeni tur başlasın mı?","Daha önce seçilenler tekrar katılacak. Yoklama değişmeyecek.","Yeni tur",start);
+  else start();
+ };
+ g.cleanup=()=>{
+  if(animation)animation.cancel();
+  bar.inert=false;full.remove();
+  document.removeEventListener("fullscreenchange",syncFull);
+  document.removeEventListener("webkitfullscreenchange",syncFull);
+ };
+ render();
 };
-
 
 /* Egg Timer. Keep the deadline independent of how often the browser runs timers. */
 APPS["egg-timer"]=g=>{
