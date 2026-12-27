@@ -3034,7 +3034,7 @@ if(mode===2)$('.dwWeather').textContent=wx[weather]+' ↻'
 }
 function paint(msg=''){
 let a=$('.dwActor');a.className='dwActor '+mood+(!mood&&mode!==1?(weather===0?' warm':weather!==2&&worn.top!==5?' chilly':''):'');a.innerHTML=kid('dwLive',girl,worn);
-g.$$('.dwGrid button').forEach((b,i)=>b.setAttribute('aria-pressed',worn[items[i][1]]===i));
+g.$$('.dwGrid button').slice(0,items.length).forEach((b,i)=>b.setAttribute('aria-pressed',worn[items[i][1]]===i));
 $('.dwMsg').textContent=msg
 }
 function round(){
