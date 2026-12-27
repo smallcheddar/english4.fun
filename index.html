@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>english4.fun</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="English games, songs, stories and printables for primary school. İlkokul için İngilizce oyunlar, şarkılar, hikâyeler ve etkinlikler.">
+<meta name="description" content="English games, stories and printables for primary school. İlkokul için İngilizce oyunlar, hikâyeler ve etkinlikler.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="english4.fun">
 <meta property="og:description" content="Play, sing and read in English with Phil the elephant.">
@@ -219,7 +219,7 @@ svg{display:block}[hidden]{display:none!important}
   <div class="wrap stage">
    <div class="hello">
     <h1>Explore English <br>with <span>Phil!<svg viewBox="0 0 160 19" aria-hidden="true"><path d="M4 16Q55-8 152 6Q167 11 150 12Q70 7 7 19Q-3 20 4 16Z" fill="#FFB51F"/></svg></span></h1>
-    <p lang="tr">Oyunlar, şarkılar ve hikâyelerle İngilizceni geliştir.</p>
+    <p lang="tr">Oyunlar ve hikâyelerle İngilizceni geliştir.</p>
     <div class="launch">
      <a href="#games" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5Q1 4 1 17Q1 21 5 19L8 16H16L19 19Q23 21 23 17Q23 4 19 5Z"/><path d="M7 8.5V13M4.8 10.7h4.4M15 12h.1M18.5 9.5h.1"/></svg>Let's play</a>
      <button id="surprise" title="Rastgele oyun"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.15m7.85 8h.15M12 12h.15M8 16h.15M16 8h.15" stroke-width="3"/></g></svg>Surprise me</button>
@@ -1420,23 +1420,14 @@ const CARDS=[
  {title:"Egg Timer",tr:"Süreyi ayarla, ejderha yumurtadan çıksın!",type:"tool",grades:[2,3,4],color:"#FFCB91",art:"egg",url:"#egg-timer"},
  {title:"Popcorn Machine",tr:"Mısırları patlat, sıradaki ismi seç!",type:"tool",grades:[2,3,4],color:"#FFD391",art:"popcorn",url:"#popcorn-machine"},
  {title:"Sleepy Sheep",tr:"Sayıyı oku, koyunları çitten atlat.",type:"game",grades:[2,3],color:"#B8A8FF",art:"sheepy",url:"#sleepy-sheep"},
- {title:"Cookie Jar",tr:"Sayıyı dinle, kurabiyeyi bul.",type:"game",grades:[2,3],color:"#FFC98A",art:"cookies",url:"#cookie-jar"},
- {title:"Cosy Scarf",tr:"Eksik sayıyı ör, hayvanı ısıt.",type:"game",grades:[2,3],color:"#FFA9B8",art:"scarf",url:"#cosy-scarf"},
- {title:"Star Pictures",tr:"Yıldızları sırayla birleştir.",type:"game",grades:[2,3],color:"#8E9DF5",art:"stars",url:"#star-pictures"},
- {title:"Night Post",tr:"Sayıyı oku, mektubu götür.",type:"game",grades:[2,3],color:"#9BE0CC",art:"post",url:"#night-post"},
- {title:"Number Blanket",tr:"Sayılara dokun, fareyi bul.",type:"game",grades:[2,3],color:"#FFDF7A",art:"blanket",url:"#number-blanket"},
  {title:"Word Pop",tr:"Kelimeyi duy, doğru baloncuğu patlat.",type:"game",grades:[2,3],color:"#FFA6C9",art:"pop",url:"#word-pop"},
  {title:"The Cat Who Said Moo",tr:"Bir kedi neden “möö” der?",type:"story",grades:[2,3],color:"#FFC62B",art:"moo",url:"#cat-moo"},
  {title:"Sock Match",tr:"Kelimelerin çiftini bul.",type:"game",grades:[2],color:"#A9D3FF",art:"socks",url:"#sock-match"},
- {title:"The Colour Song",tr:"Renkleri şarkıyla söyle.",type:"song",grades:[2,3],color:"#FF8A73",art:"colour",url:"#colour-song"},
- {title:"Spelling Train",tr:"Harfleri vagonlara yerleştir.",type:"game",grades:[3,4],color:"#A5EBBE",art:"train",url:"#spelling-train"},
  {title:"Make a Mask",tr:"Yazdır, kes, tak!",type:"make",grades:[2,3,4],color:"#CDBBFF",art:"mask",url:"#mask"},
  {title:"Can It Fly?",tr:"Kim uçabilir, kim uçamaz?",type:"game",grades:[4],color:"#A9D3FF",art:"fly",url:"#can-it-fly"},
- {title:"Monday Drum",tr:"Haftanın günlerini çal.",type:"song",grades:[3,4],color:"#FFC62B",art:"drum",url:"#monday-drum"},
  {title:"The Moon Is Hungry",tr:"Ay dede bir kurabiye istiyor.",type:"story",grades:[3,4],color:"#8C9BF5",art:"moon",url:"#hungry-moon"},
  {title:"What Time Is It, Fox?",tr:"Saati sor, tilkiyi yakala.",type:"game",grades:[2,3,4],color:"#A5EBBE",art:"fox",url:"#fox-time"},
  {title:"Colour Phil",tr:"Phil bugün ne renk olsun?",type:"make",grades:[2],color:"#FFF3D6",art:"crayon",url:"#colour-phil"},
- {title:"Weather Wheel",tr:"Çarkı yap, havayı söyle.",type:"make",grades:[3,4],color:"#FFA6C9",art:"weather",url:"#weather"}
 ];
 /* Words inside the bubbles. Each needs a drawing in PIC. */
 const WORDS=["cat","dog","fish","bird","duck","frog","rabbit","bee","cow","elephant","penguin","fox","apple","banana","egg","cake","cheese","milk","carrot","orange","ice cream","book","pencil","bag","ruler","chair","clock","scissors","crayon","ball","sun","moon","star","cloud","tree","flower","house","car","boat","hat","sock","T-shirt","shoe","dress","glasses","pen","eraser","notebook","pencil case","sharpener","glue","desk","table","door","window","computer","tablet","school bag","whiteboard","bookcase","calculator","folder","stapler","highlighter","board marker","pear","grapes","strawberry","cherries","watermelon","lemon","tomato","bread","pepper","cucumber"];
@@ -1586,13 +1577,12 @@ weather:`<circle cx="120" cy="88" r="74" fill="#fff"/><path d="M120 88V20a68 68 
 const KIND={
  all:["All",`<g fill="currentColor"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="18" y="3" width="11" height="11" rx="3"/><rect x="3" y="18" width="11" height="11" rx="3"/><rect x="18" y="18" width="11" height="11" rx="3"/></g>`],
  game:["Games",`<path d="M9 9h14q7 0 7 11 0 7-4 7t-6-6h-8q-2 6-6 6t-4-7Q2 9 9 9z" fill="#FF5A4E"/><path d="M10 12v7M6.500 15.500h7" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><circle cx="21" cy="17" r="1.900" fill="#fff"/><circle cx="24.500" cy="13.500" r="1.900" fill="#fff"/>`],
- song:["Songs",`<path d="M11 6l17-3v20h-4V9l-9 2v14h-4z" fill="#4C6EF5"/><ellipse cx="10" cy="25" rx="5.500" ry="4.200" fill="#4C6EF5"/><ellipse cx="23" cy="23" rx="5.500" ry="4.200" fill="#4C6EF5"/>`],
  story:["Stories",`<path d="M16 9Q9 3 2 6v19q8-3 14 2 6-5 14-2V6q-7-3-14 3z" fill="#fff" stroke="#C2307A" stroke-width="2.800" stroke-linejoin="round"/><path d="M16 9v18" stroke="#C2307A" stroke-width="2.800"/>`],
  make:["Make",`<path d="M5 3l14 18M27 3L13 21" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M5 3l14 18M27 3L13 21" stroke="#0E8F5B" stroke-width="3" stroke-linecap="round"/><circle cx="10" cy="25" r="4.500" fill="none" stroke="#0E8F5B" stroke-width="3.200"/><circle cx="22" cy="25" r="4.500" fill="none" stroke="#0E8F5B" stroke-width="3.200"/>`],
  tool:["Tools",`<g transform="translate(16 17) scale(.288)"><use href="#etClock"/></g>`]
 };
-const ONE={game:"Game",tool:"Tool",song:"Song",story:"Story",make:"Make"};
-const HASH={games:"game",tools:"tool",songs:"song",stories:"story",make:"make",numbers:"game"}; // Old #numbers links open Games.
+const ONE={game:"Game",tool:"Tool",story:"Story",make:"Make"};
+const HASH={games:"game",tools:"tool",stories:"story",make:"make",numbers:"game"}; // Old #numbers links open Games.
 const $=i=>document.getElementById(i),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const icon=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${KIND[k][1]}</svg>`;
@@ -2795,16 +2785,6 @@ APPS["sock-match"]=g=>g.begin({en:"Find the word and its picture.",tr:"Kelime il
   const [x,y]=open;if(deck[x.dataset.i].w===c.w){g.later(()=>{x.classList.add("done");y.classList.add("done");burst(x);burst(y);yay();if(g.teams){g.pts[g.turn]++;g.draw()}open=[];busy=false;if(!--left)g.later(()=>g.finish(miss<6?3:miss<12?2:1),1100)},480)}
   else{miss++;g.later(()=>{flip(x,false);flip(y,false);open=[];busy=false;if(g.teams){g.turn^=1;g.draw()}},1300)}})});
 
-APPS["spelling-train"]=g=>g.begin({en:"Put the letters in the wagons.",tr:"Kelimeyi dinlemek için resme dokun. Harfleri sırala.",levels:["Short words","Long words"],teams:true},lv=>{
- const all=[].concat(...Object.values(TOPICS)).filter(w=>/^[a-z]+$/.test(w)&&(lv?w.length>4:w.length<5)),bag=mix(all).slice(0,7);g.rounds(7);
- const round=()=>{const w=bag.pop();let k=0,miss=0;const extra=lv?[]:mix("aeioumstrn".split("").filter(c=>!w.includes(c))).slice(0,2);let ls=mix(w.split("").concat(extra));
-  g.html(`<button class="pbub" id="p" aria-label="Listen: ${w}">${svg(w)}</button><div class="trn in">${w.split("").map(()=>`<div class="wag"><b></b></div>`).join("")}<svg class="eng" viewBox="146 24 94 128" aria-hidden="true"><path d="M148 60h30v-8h-6V38h30v14h-6v14q26 4 26 34v28h-74z" fill="#FF5A4E"/><path d="M146 40h32v88h-32z" fill="#DB3B3B"/><path d="M144 30h40v13h-40z" fill="${I}"/><path d="M151 54h20v24h-20z" fill="#DDF3FF"/><circle cx="222" cy="98" r="8" fill="#FFC62B"/>${wheel(164,134,16)}${wheel(194,139)}${wheel(216,139)}</svg></div><div class="tiles">${ls.map(c=>`<button class="tile">${c}</button>`).join("")}</div>`);
-  const tr=g.$(".trn");g.size=()=>tr.style.setProperty("--g",Math.min((stg.clientWidth*.93)/(w.length*1.1+1.8),stg.clientHeight*.19,110)+"px");g.size();
-  const q=()=>g.say(w);g.$("#p").onclick=q;
-  g.$$(".tile").forEach(b=>b.onclick=()=>{if(k>=w.length)return;if(b.textContent===w[k]){const c=g.$$(".wag")[k];c.classList.add("ok");c.firstChild.textContent=w[k];burst(c,8);b.disabled=true;note(FQ[Math.min(k,7)],.3);k++;
-   if(k===w.length){g.mark(!miss);g.later(()=>{toot();tr.classList.remove("in");tr.classList.add("out")},1200);g.later(()=>bag.length?round():g.finish(),2300)}}else{miss++;oops();redo(b,"wob",400)}})};
- round()});
-
 APPS["can-it-fly"]=g=>g.begin({en:"Can it? Say yes or no!",tr:"Yapabilir mi, yapamaz mı?",teams:true},()=>{
  const Q=CAN.reduce((a,[v,y,n])=>a.concat(y.map(w=>[w,v,1]),n.map(w=>[w,v,0])),[]);let yes=mix(Q.filter(q=>q[2])),no=mix(Q.filter(q=>!q[2])),used={};
  const pickQ=l=>{let q=l.find(x=>!used[x[0]])||l[0];l.splice(l.indexOf(q),1);used[q[0]]=1;return q},qs=mix([0,0,0,0,0].map(()=>pickQ(yes)).concat([0,0,0,0,0].map(()=>pickQ(no))));g.rounds(10);
@@ -2836,25 +2816,7 @@ function sing(g,S,learn,on,end){let i=0;const L=g.$(".lyr"),D=g.$(".dance");g.st
 const PH=`<svg class="dance" viewBox="60 78 580 465" aria-hidden="true"><use href="#phil"/></svg>`;
 const songBar=x=>`<div class="row"><button class="btn" id="learn">Learn it</button><button class="btn dark" id="sing">Sing it</button>${x||""}</div>`;
 
-APPS["colour-song"]=g=>{const BAR=[["red","#E5352B","#fff"],["orange","#FF9A1F",I],["yellow","#FFDD33",I],["green","#1B9C63","#fff"],["blue","#2F55D4","#fff"],["purple","#7B45C9","#fff"],["pink","#FFA6C9",I]],A=[0,0,4,4,5,5,4],B=[3,3,2,2,1,1,0],C=[4,4,3,3,2,2,1],d=[1,1,1,1,1,1,2];
- const S=[["Red is for the ap-ple tree",A,"#FF8A73"],["Blue is for the deep blue sea",B,"#9CC4FF"],["Yel-low sun is in the sky",C,"#FFE27A"],["Pur-ple but-ter-flies go by",C,"#CDBBFF"],["Green frog hop-ping, one, two, three",A,"#A5EBBE"],["Col-ours, col-ours, sing with me!",B,"#FFA6C9"]].map(x=>({t:x[0],n:x[1],d,c:x[2]}));
- g.html(`<p class="lyr said">${syl("The Col-our Song")}</p>${PH}${songBar()}<div class="xyl">${BAR.map((b,i)=>`<button style="background:${b[1]};color:${b[2]};height:${100-i*7}%" aria-label="${b[0]}"><span>${b[0]}</span></button>`).join("")}</div>`);
- const bars=g.$$(".xyl button");bars.forEach((b,i)=>b.onclick=()=>{note(FQ[i],.7,.3);redo(b,"hit",140);g.say(BAR[i][0])});
- const go=l=>()=>{play.style.setProperty("--c",g.card.color);sing(g,S,l,(n,s)=>{if(n===null)play.style.setProperty("--c",s.c);else redo(bars[n],"hit",160)},()=>{play.style.setProperty("--c",g.card.color);l?(g.$(".lyr").innerHTML=syl("Now sing it!"),g.$(".lyr").classList.add("said")):g.finish(3)})};
- g.$("#learn").onclick=go(true);g.$("#sing").onclick=go(false)};
-
 const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-APPS["monday-drum"]=g=>{const e4=[1,1,1,1],S=[["Mon-day, Tues-day,",[0,1,2,0],e4,[0,0,1,1]],["Mon-day, Tues-day,",[0,1,2,0],e4,[0,0,1,1]],["Wednes-day too!",[2,3,4],[1,1,2],[2,2]],["Wednes-day too!",[2,3,4],[1,1,2],[2,2]],["Thurs-day, Fri-day, clap, clap!",[4,5,4,3,2,0],[.5,.5,.5,.5,1,1],[3,3,4,4]],["Thurs-day, Fri-day, clap, clap!",[4,5,4,3,2,0],[.5,.5,.5,.5,1,1],[3,3,4,4]],["Sat-ur-day,",[0,-1,0],[1,1,2],[5,5,5]],["Sun-day, yay!",[0,-1,0],[1,1,2],[6,6]]].map(x=>({t:x[0],n:x[1],d:x[2],p:x[3]}));
- const home=()=>{g.log=[];sc.innerHTML="";g.html(`<p class="lyr said">Tap a drum!</p>${PH}${songBar(`<button class="btn" id="game">Play the game</button>`)}<div class="pads">${DAYS.map(d=>`<button class="pad">${d}</button>`).join("")}</div>`);
-  const pads=g.$$(".pad");pads.forEach((b,i)=>b.onclick=()=>{thump(120+i*22);redo(b,"hit",150);g.say(DAYS[i])});
-  const go=l=>()=>sing(g,S,l,(n,s,i,k)=>{if(n!==null){thump(k%2?210:130);if(s.p[k]!==undefined)redo(pads[s.p[k]],"hit",220)}},()=>{l?g.$(".lyr").innerHTML=syl("Now sing it!"):g.finish(3);g.$(".lyr").classList.add("said")});
-  g.$("#learn").onclick=go(true);g.$("#sing").onclick=go(false);g.$("#game").onclick=order};
- const order=()=>{g.stop();let k=0,miss=0;const sh=mix(DAYS);g.html(ask("Tap the days in order!")+`<p class="lyr said" style="min-height:0" lang="tr"><small style="font:400 1.1rem var(--read)">Pazartesiden başla, sırayla dokun.</small></p><div class="pads">${sh.map(d=>`<button class="pad">${d}</button>`).join("")}</div>`);g.$("#ask").onclick=()=>g.say("Tap the days in order!");
-  g.$$(".pad").forEach((b,i)=>b.onclick=()=>{if(b.classList.contains("ok"))return;if(sh[i]===DAYS[k]){b.classList.add("ok");thump(120+k*25);note(FQ[k],.4);g.say(sh[i]);if(++k===7)g.later(()=>after(miss),1200)}else{miss++;oops();redo(b,"wob",400)}})};
- const after=miss=>{g.log=[];g.n=5;g.teams=false;g.turn=0;g.pts=[0,0];g.draw();const qs=mix([0,1,2,3,4,5].map(i=>[`What day comes after ${DAYS[i]}?`,DAYS[i+1]]).concat([1,2,3,4,5,6].map(i=>[`What day comes before ${DAYS[i]}?`,DAYS[i-1]]))).slice(0,5);
-  const r=()=>{const [q,a]=qs[g.log.length];g.html(ask(q)+`<div class="actor">${svg("elephant")}</div><div class="opts"></div>`);const s=()=>g.say(q);g.$("#ask").onclick=s;choose(g,g.$(".opts"),three(a,DAYS.filter(d=>!q.includes(d))).map(t=>({t})),a,ok=>{g.mark(ok);g.later(()=>g.log.length<5?r():g.finish(Math.max(1,g.rate()-(miss>4?1:0))),1700)})};r()};
- home()};
-
 /* ---- What Lesson Is It? : the names of school lessons ---- */
 const LES=LESSONS.map(l=>({...l,p:"s-"+l.key})),lesBtn=(l,c="")=>`<button class="les ${c}" data-k="${l.key}" style="--l:${l.color}">${svg(l.p)}<b>${esc(l.name)}</b>${c.includes("wide")?`<small lang="tr">${esc(l.tr)}</small>`:""}</button>`;
 /* true only when the device can really read English aloud; if not, the words are shown at once */
@@ -3008,59 +2970,6 @@ APPS["sleepy-sheep"]=g=>g.begin({en:"Read the number. Tap to jump, then press Do
  }
  round()
 });
-/* 2. listening: which cookie? */
-APPS["cookie-jar"]=g=>g.begin({en:"Listen and put the cookie in the jar.",tr:"Sayıyı dinle, doğru kurabiyeyi kavanoza koy.",levels:RANGE,teams:true},lv=>{const N=8,ns=lv?mix(bagN(4,21,50).concat(mix([13,14,15,30,40,50]).slice(0,4))).filter((x,i,a)=>a.indexOf(x)===i):bagN(8,3,20);while(ns.length<N){const x=rnd(1,50);if(!ns.includes(x))ns.push(x)}g.rounds(N);
- const round=()=>{const k=g.log.length,n=ns[k],o=mix([n].concat(decoys(n,topN(lv),5)));let miss=0,over=false;
-  g.html(`<div id="top">${ask("Listen! Which cookie?")}${peek}</div><div class="bake"><div class="tray6">${o.map(x=>`<button class="cky" aria-label="Cookie ${x}">${svg("cookie0")}<i class="num ink">${x}</i></button>`).join("")}</div><div class="jar"><svg viewBox="0 0 200 240" preserveAspectRatio="none" aria-hidden="true"><path d="M34 44h132q26 14 26 46v112q0 32-32 32H40q-32 0-32-32V90q0-32 26-46z" fill="#fff" opacity=".6" stroke="#fff" stroke-width="7"/><rect x="26" y="8" width="148" height="38" rx="15" fill="#FF7A6E"/><rect x="36" y="14" width="90" height="9" rx="4.500" fill="#fff" opacity=".6"/><path d="M26 96v92" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg><div class="in">${`<span>${svg("cookie0")}</span>`.repeat(k)}</div></div></div>`);
-  const open=hide(g,`Cookie number ${nw(n)}, please!`,`Cookie number ${nw(n)}, please!`);
-  g.$$(".cky").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;open();burst(b,12);yay();toyfly(b,g.$(".jar"),()=>{if(g.live&&g.$(".jar .in"))g.$(".jar .in").insertAdjacentHTML("beforeend",`<span>${svg("cookie0")}</span>`);note(262,.2,.2)});b.style.visibility="hidden";g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2100)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
-
-/* 3. order: knit the missing number into the scarf */
-const YC=["#FF7A6E","#FFC64B","#6FCF97","#6FA8FF","#C39BF0"];
-const yarn=(c,i)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c}"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"><path d="M14 34Q46 12 84 30M9 52q36-26 82-6M12 70q36-22 76-4M28 86q22-14 46-4"/></g><circle cx="50" cy="50" r="44" fill="url(#gBall)"/><circle cx="50" cy="52" r="25" fill="#fff"/></svg>`;
-APPS["cosy-scarf"]=g=>g.begin({en:"Find the missing number and finish the scarf.",tr:"Eksik sayıyı bul, atkıyı tamamla. Hayvanlar üşümesin!",levels:RANGE,teams:true},lv=>{const N=8,max=topN(lv),who=mix(["cat","dog","rabbit","penguin","fox","bird","cow","elephant","mouse","frog"]).slice(0,N),seen=new Set();g.rounds(N);
- const round=()=>{const step=lv&&g.log.length%3===2?mix([2,5,10])[0]:1;let a,h;do{a=step===1?rnd(1,max-4):step===2?rnd(1,21)*2:step;h=rnd(1,4)}while(seen.has(a+"-"+step));if(step===1)seen.add(a+"-1");const s=[0,1,2,3,4].map(i=>a+i*step),n=s[h],o=mix([n].concat(mix([n+step,n-step,n+1,n-1,n+10,n+2].filter((x,i,q)=>x>0&&x<=max&&!s.includes(x)&&q.indexOf(x)===i)).concat(decoys(n,max,6).filter(x=>!s.includes(x))).filter((x,i,q)=>q.indexOf(x)===i).slice(0,2)));let miss=0,over=false;
-  g.html(ask("What number is missing?")+`<div class="knit"><div class="ani">${svg(who[g.log.length])}<i class="shawl"></i></div><div class="scarf">${s.map((x,i)=>`<span class="${i===h?"gap":""}" style="--y:${YC[i]}"><i class="num">${i===h?"?":x}</i></span>`).join("")}<em></em></div></div><div class="row balls">${o.map((x,i)=>`<button class="ball" aria-label="${x}">${yarn(YC[(i+h)%5])}<i class="num ink">${x}</i></button>`).join("")}</div>`);
-  const q=()=>g.say(s.map((x,i)=>i===h?"what number":nw(x)).join(", ")+"?");g.$("#ask").onclick=q;
-  g.$$(".ball").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const t=g.$(".gap");toyfly(b,t,()=>{if(!t.isConnected)return;t.classList.remove("gap");t.firstChild.textContent=n;burst(t,16);g.$(".knit").classList.add("warm")});b.style.visibility="hidden";yay();g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),3400)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
-
-/* 4. counting on: join the stars */
-const SKY=[
-["a cat","#FFB35C","M96 60L128 84Q160 66 200 66T272 84L304 60Q316 110 310 140 296 214 200 218 104 214 90 140 84 110 96 60Z",`${eyes(200,132,40,11)}<path d="M188 154h24l-12 13z" fill="#FF5A7A"/><path d="M180 176q10 12 20 0 10 12 20 0" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M96 150l-40-8M98 172l-40 6M304 150l40-8M302 172l40 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
-["a fish","#6FC3FF","M70 130Q110 60 190 62 250 64 280 112L340 70Q330 130 340 190L280 148Q250 196 190 198 110 200 70 130Z",`<circle cx="130" cy="116" r="11" fill="${I}"/><path d="M110 146q14 12 28 2" fill="none" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M196 92q34 36 0 76M232 98q26 32 0 64" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>`],
-["a house","#FF9C92","M110 220V124L84 124 200 38 246 72V46H278V96L316 124H290V220Z",`<path d="M178 220v-46q22-22 44 0v46z" fill="#7A3F17"/><path d="M130 134h34v32h-34zM236 134h34v32h-34z" fill="#FFE27A"/>`],
-["a heart","#FF7AA8","M200 222Q92 150 88 100 88 48 140 46 184 46 200 92 216 46 260 46 312 48 312 100 308 150 200 222Z",`${eyes(200,118,32,10)}<path d="M180 142q20 22 40 0" fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"/><path d="M118 100q0-26 26-28" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>`],
-["a boat","#FFD15C","M72 160H176V36Q276 66 296 160H334L296 220H108Z",`<path d="M72 160h262l-38 60H108z" fill="#FF6B5E"/><circle cx="150" cy="190" r="10" fill="#fff"/><circle cx="200" cy="190" r="10" fill="#fff"/><circle cx="250" cy="190" r="10" fill="#fff"/>`],
-["a mushroom","#FF6B5E","M84 138Q90 44 200 42 310 44 316 138L240 144Q238 190 252 220H148Q162 190 160 144Z",`<path d="M160 144h80q-2 46 12 76H148q14-30 12-76z" fill="#FFF3DC"/>${eyes(200,172,15,6)}<path d="M191 186q9 9 18 0" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="92" r="17" fill="#fff"/><circle cx="214" cy="74" r="14" fill="#fff"/><circle cx="262" cy="106" r="18" fill="#fff"/>`]];
-APPS["star-pictures"]=g=>g.begin({en:"Touch the stars in order. What is it?",tr:"Yıldızlara sırayla dokun, gizli resmi bul.",levels:RANGE},lv=>{g.teams=false;const pics=mix(SKY).slice(0,3),from=lv?mix([11,21,31]):[1,1,1];g.rounds(3);
- const round=()=>{const r=g.log.length,[name,col,d,deco]=pics[r],a=from[r];let k=0,miss=0,hint;
-  g.html(ask(`Start at ${nw(a)}!`)+`<div class="scn night">${nightSky}<svg class="stars2" viewBox="30 16 340 226" role="group" aria-label="Stars"><path id="sil" d="${d}" fill="none"/><g class="fin"></g><path class="ln" fill="none" stroke="#FFE27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="pts"></g></svg></div>`);
-  const sil=g.$("#sil"),L=sil.getTotalLength(),P=Array.from({length:20},(_,i)=>{const p=sil.getPointAtLength(L*i/20);return[p.x,p.y]}),cx=P.reduce((s,p)=>s+p[0],0)/20,cy=P.reduce((s,p)=>s+p[1],0)/20;
-  g.$(".pts").innerHTML=P.map(([x,y],i)=>{const dx=x-cx,dy=y-cy,m=Math.hypot(dx,dy)||1;return `<g class="st" data-i="${i}" role="button" tabindex="0" aria-label="${nw(a+i)}"><circle cx="${x}" cy="${y}" r="19" fill="transparent"/><g transform="translate(${x-9} ${y-9}) scale(.28)"><path d="M32 3l9 19 20 2-15 14 4 21-18-11-18 11 4-21L3 24l20-2z" fill="#FFE27A" stroke="#FFE27A" stroke-width="4" stroke-linejoin="round"/></g><text x="${x+dx/m*15}" y="${y+dy/m*14+5}" text-anchor="middle">${a+i}</text></g>`}).join("");
-  const st=g.$$(".st"),q=()=>g.say(`Start at ${nw(a)}!`);g.$("#ask").onclick=q;
-  const nudge=()=>{clearTimeout(hint);hint=g.later(()=>st[k]&&st[k].classList.add("glow"),k?6000:2500)};nudge();
-  st.forEach((e,i)=>{const go=()=>{if(k>=20||i<k)return;if(i===k){st[k].classList.remove("glow");e.classList.add("on");k++;note(FQ[(k-1)%8],.35,.2);g.$(".ln").setAttribute("d","M"+P.slice(0,k).map(p=>p.join(" ")).join("L"));g.say(nw(a+i));if(k<20)return nudge();clearTimeout(hint);
-     g.$(".ln").setAttribute("d",d);g.$(".fin").innerHTML=`<g filter="url(#puffS2)"><path d="${d}" fill="${col}"/>${deco}</g>`;g.$(".stars2").classList.add("shown");g.later(()=>{yay();burst(g.$(".fin"),24);g.$("#ask").lastChild.textContent=`It’s ${name}!`;g.$("#ask").onclick=()=>g.say(`It's ${name}!`)},500);g.mark(miss<3);g.later(()=>g.log.length<3?round():g.finish(),3800)}
-    else{miss++;oops();redo(e,"no",400);st[k].classList.add("glow")}};e.onclick=go;e.onkeydown=v=>{if(v.key==="Enter"||v.key===" "){v.preventDefault();go()}}})};round()});
-
-/* 5. reading: the number is a word on the letter */
-const HC=["#FF9C92","#8FC1FF","#FFD36B","#9BE0B4","#D3B6FF","#FFB27D"];
-const hut=(c,n)=>`<svg viewBox="0 0 120 156" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g filter="url(#puffS)"><path d="M84 16h15v34H84z" fill="#8A5A3C"/><path d="M16 66h88v80H16z" fill="${c}"/><path d="M60 8l56 60H4z" fill="#7B4FC9" stroke="#7B4FC9" stroke-width="6" stroke-linejoin="round"/><path d="M24 58q9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0l-36-40z" fill="#fff" opacity=".92"/></g><rect class="wn" x="24" y="108" width="23" height="25" rx="5"/><path d="M35.500 108v25M24 120.500h23" stroke="#fff" stroke-width="3"/><path d="M70 146v-34q12-14 24 0v34z" fill="#7A3F17"/><circle cx="89" cy="130" r="2.500" fill="#FFC62B"/><rect x="33" y="73" width="54" height="28" rx="9" fill="#fff"/><text x="60" y="95" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="24" fill="${I}">${n}</text><path d="M-4 156q6-16 24-13 14-9 28 0 14-7 28 0 14-8 28 0 18-2 20 13z" fill="#fff"/></svg>`;
-APPS["night-post"]=g=>g.begin({en:"Read the letter. Find the house!",tr:"Mektuptaki sayıyı oku, doğru eve götür.",levels:RANGE,teams:true},lv=>{const N=8,ns=lv?mix(bagN(5,21,50).concat(bagN(3,11,20))):bagN(N,3,20);g.rounds(N);
- const round=()=>{const n=ns[g.log.length],o=[n].concat(decoys(n,topN(lv),5)).sort((a,b)=>a-b);let miss=0,over=false;
-  g.html(`<button class="env" id="ask" aria-label="Letter for number ${nw(n)}. Tap to listen."><span class="mo">${svg("mouse")}</span><span class="pap"><small>To house number</small><b>${nw(n)}</b></span><span class="spk">${EAR}</span></button><div class="scn night town">${nightSky}<div class="street">${o.map((x,i)=>`<button class="hut" aria-label="House ${x}">${hut(HC[i%6],x)}</button>`).join("")}</div></div>`);
-  g.$("#ask").onclick=()=>g.say(`House number ${nw(n)}.`);
-  g.$$(".hut").forEach((b,i)=>b.onclick=()=>{if(over)return;if(o[i]===n){over=true;const e=g.$(".pap");toyfly(e,b,()=>{if(!b.isConnected)return;b.classList.add("lit");burst(b,18);bell()});e.style.opacity=.25;yay();g.mark(!miss);g.later(()=>g.log.length<N?round():g.finish(),2700)}else{miss++;oops();redo(b,"wob",400);b.classList.add("dim")}})};round()});
-
-/* 6. the whole range at once: listen by touching, then hunt the mouse */
-APPS["number-blanket"]=g=>g.begin({en:"Touch the blanket. Then find the mouse!",tr:"Sayılara dokun ve dinle. Sonra battaniyenin altındaki fareyi bul!",levels:RANGE,teams:true},lv=>{const max=topN(lv);if(!g.teams)sc.innerHTML="";
- g.html(`<div id="top"><h3>Touch a number!</h3><button class="btn dark" id="hunt">${svg("mouse")}Find the mouse!</button></div><div class="blk ${lv?"big":""}">${Array.from({length:max},(_,i)=>`<button style="--y:${HC[(i+(i/10|0)*2)%6]}" aria-label="${nw(i+1)}"><i class="num">${i+1}</i></button>`).join("")}</div>`);
- const ps=g.$$(".blk button");let at=0,miss=0,busy=false,ns=[];ps.forEach((b,i)=>b.onclick=()=>{if(busy)return;const v=i+1;if(!at){note(FQ[i%8],.3,.18);redo(b,"up",380);return g.say(nw(v))}
-  if(v===at){busy=true;b.classList.add("found");b.insertAdjacentHTML("beforeend",svg("mouse"));burst(b,18);yay();g.mark(!miss);g.later(()=>{b.classList.remove("found");b.lastChild.remove();busy=false;ns.length?seek():g.finish()},2100)}
-  else{miss++;note(196,.2,.15);redo(b,"up",380)}});
- const seek=()=>{at=ns.pop();miss=0;const t=`The mouse is under number ${nw(at)}!`;g.$("#top").innerHTML=ask("Listen! Where is the mouse?")+peek;hide(g,t,t)};
- g.$("#hunt").onclick=()=>{blip();ns=lv?bagN(4,21,50).concat(bagN(2,11,20)):bagN(6,3,20);ns=mix(ns);g.rounds(6);seek()}});
-
 /* ---- books ---- */
 const ground=(c,y=190)=>`<path d="M0 ${y}q100-20 200 0t200-4V262H0z" fill="${c}"/>`,bigc=(x,y,s,c="#fff")=>`<g filter="url(#puffS)" transform="translate(${x} ${y}) scale(${s})"><path d="M0 24q0-15 16-14Q22-6 38-2q14 3 13 16 15 0 15 13T50 40H16Q0 40 0 24z" fill="${c}"/></g>`,P=(n,x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r} ${32*s} ${32*s}) scale(${s})">${pimg(n)}</g>`;
 const milo=(x,y,s,mood="ok")=>`<g filter="url(#puffS)" transform="translate(${x} ${y}) scale(${s})"><path d="M78 116q34 6 30-26-2-14 8-16" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M28 74q-14 50-6 58h60q10-8-6-58z" fill="#fff"/><path d="M62 90q18 4 20 26l-14 8q-14-16-6-34z" fill="${I}"/><path d="M16 40L12 4l28 18zM88 40l4-36-28 18z" fill="#fff"/><path d="M20 28l-3-15 12 8zM84 28l3-15-12 8z" fill="#FFA6C9"/><path d="M52 12q42 0 42 36T52 84 10 48t42-36z" fill="#fff"/><path d="M60 13q34 4 34 34-15 7-33-14-6-10-1-20z" fill="${I}"/>${mood==="sad"?`<path d="M28 44q6 6 12 0" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/><path d="M70 35q6 6 12 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M30 54q7 9 0 13-7-4 0-13z" fill="#4C9BEF"/>`:`<circle cx="33" cy="42" r="5" fill="${I}"/><circle cx="76" cy="35" r="5" fill="#fff"/>`}<path d="M47 52h10l-5 6z" fill="#FF7A9C"/>${mood==="moo"?`<ellipse cx="52" cy="70" rx="10" ry="9" fill="${I}"/><path d="M45 74q7-6 14 0-7 8-14 0z" fill="#FF5A7A"/>`:mood==="sad"?`<path d="M44 70q8-8 16 0" fill="none" stroke="${I}" stroke-width="3.500" stroke-linecap="round"/>`:`<path d="M43 62q5 7 9 0 5 7 9 0" fill="none" stroke="${I}" stroke-width="3.500" stroke-linecap="round"/>`}<path d="M30 80q22 10 44 0v9q-22 10-44 0z" fill="#FF5A4E"/></g>`;
@@ -3142,14 +3051,6 @@ APPS["colour-phil"]=g=>{let col=0,fill={},task=null;const undo=[];
 
 const WK=Object.keys(WX),WC=["#A9D3FF","#CDBBFF","#DDF3FF","#8FE6E6","#A5EBBE","#FFD98A","#E3E6F0","#FFB3A3"];
 const wheelSvg=(line,txt)=>`<svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="156" fill="${line?"#fff":"#fff"}" stroke="${I}" stroke-width="5"/>${WK.map((k,i)=>{const p=a=>{const r=(a-90)*Math.PI/180;return `${(Math.cos(r)*150).toFixed(1)} ${(Math.sin(r)*150).toFixed(1)}`};return `<path d="M0 0L${p(i*45-22.5)}A150 150 0 010 0z" fill="none"/><path d="M0 0L${p(i*45-22.5)}A150 150 0 0 1 ${p(i*45+22.5)}z" fill="${line?"#fff":WC[i]}" stroke="${I}" stroke-width="3"/><g transform="rotate(${i*45}) translate(${txt?"-25 -114":"-28 -132"}) scale(${txt?.78:.88})">${pimg(k)}</g>${txt?`<text transform="rotate(${i*45})" y="-124" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="16" fill="${I}">${k}</text>`:""}`}).join("")}<circle r="15" fill="${I}"/></svg>`;
-APPS.weather=g=>{const home=()=>g.begin({en:"Spin the wheel. What’s the weather like?",tr:"Çarkı çevir, havayı söyle. Çarkı yazdırıp sınıfta da yapabilirsin.",teams:true},()=>{let rot=0,seen=[];g.rounds(6);
-  g.html(ask("What’s the weather like?")+`<div class="whl">${wheelSvg()}<svg class="ptr" viewBox="0 0 40 50" aria-hidden="true"><path d="M4 4h32L20 46z" fill="#E5352B" stroke="${I}" stroke-width="4" stroke-linejoin="round"/></svg></div><div class="opts"></div>`);
-  const W=g.$(".whl svg"),O=g.$(".opts"),q=()=>g.say("What's the weather like?");g.$("#ask").onclick=q;
-  const ready=()=>{delete O.dataset.done;O.innerHTML=`<button class="btn dark">Spin!</button>`;O.firstChild.onclick=()=>{O.innerHTML=`<button class="btn dim" disabled>…</button>`;if(seen.length===WK.length)seen=[];const i=mix(WK.map((_,j)=>j).filter(j=>!seen.includes(j)))[0];seen.push(i);const target=360-i*45,base=Math.ceil(rot/360)*360;rot=base+720+target+(Math.random()*24-12);W.style.transform=`rotate(${rot}deg)`;
-   if(!calm.matches)for(let t=0,n=0;n<20;n++){t+=40+n*n*.75;g.later(()=>note(700,.05,.12,"square"),t)}
-   g.later(()=>{q();const a=`It’s ${WK[i]}.`;choose(g,O,three(WK[i],WK).map(k=>({t:`It’s ${k}.`})),a,ok=>{g.mark(ok);g.later(()=>g.log.length<6?ready():g.finish(),1800)})},calm.matches?300:2750)}};ready()});
- home();const add=()=>{const r=document.createElement("button");r.className="btn";r.innerHTML=PR+"Print the wheel";r.onclick=()=>{win(g);printer(`<svg viewBox="0 0 520 340"><g transform="translate(165 170)">${wheelSvg(false,true).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g><g transform="translate(400 60)"><path d="M0 0l34 150h-68z" fill="#fff" stroke="${I}" stroke-width="4" stroke-dasharray="9 6" stroke-linejoin="round"/><circle cy="126" r="5" fill="${I}"/><text y="190" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="17" fill="${I}">Cut the arrow.</text><text y="216" text-anchor="middle" font-family="DynaPuff,sans-serif" font-weight="700" font-size="17" fill="${I}">Pin it to the wheel.</text></g></svg>`)};const b=g.$(".begin");if(b)b.appendChild(r)};add();const old=g.begin.bind(g);g.begin=(o,f)=>{old(o,f);add()}};
-
 show();badges();route();addEventListener("hashchange",route);addEventListener("popstate",route);
 
 /* ---------- full screen ---------- */
