@@ -3013,7 +3013,8 @@ else if(v.top!=null)a+=P('M150 288l10 22 25 3-18 17 5 25-22-12-22 12 5-25-18-17 
 if(v.scarf===8)a+=L('M184 234L196 362M110 229Q142 254 190 229','#126651',41)+L('M184 234L196 362M110 229Q142 254 190 229','#39ad7d',35);
 a+='</g><g class="dwHead">';
 let xs=f?[678,918,1158,1398]:[680,921,1155,1400];
-for(let j=0;j<4;j++)a+=crop(xs[j]-116,f?158:548,232,f?247:230,34,4,232,f?247:229,'dwFace face'+j).replace('<svg ',f?'<svg style="clip-path:polygon(0 0,100% 0,100% 100%,63% 100%,61% 90%,39% 90%,37% 100%,0 100%)" ':'<svg ');
+a+='<clipPath id="dwFaceEdges"><path d="M34 4H266V251H222L196 225H104L78 251H34Z"/></clipPath>';
+for(let j=0;j<4;j++)a+='<g'+(f?' clip-path="url(#dwFaceEdges)"':'')+'>'+crop(xs[j]-116,f?158:548,232,f?247:230,34,4,232,f?247:229,'dwFace face'+j)+'</g>';
 if(v.hat===7)a+=line('M47 83Q52 0 149 0Q241 0 255 83Z','#f38a2a')+L('M52 81Q150 55 248 81','#ffb13a',27)+E(150,16,17,17,'#ffd167');
 return a+'</g></g></g></svg>'
 }
