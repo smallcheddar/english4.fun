@@ -1441,6 +1441,7 @@ const tutor={"cat":"//OEwAAAAAAAAAAAAEluZm8AAAAPAAAALwAAGzAADAwRERYWHBwhISYmLCwx
    art:  a drawing from ART below, or a picture path like "img/duck.png"
 ------------------------------------------------------------------- */
 const CARDS=[
+ {title:"Phil Says!",tr:"Sınıf komutlarını dinle, doğru resme dokun!",type:"game",grades:[2,3],color:"#95E7D5",art:"phil-says.svg",url:"phil-says.html",keywords:"classroom instructions commands flashcards act it out"},
  {title:"Dress for the Weather!",tr:"Havaya göre kıyafetleri seç!",type:"game",grades:[2],color:"#A3E4FF",art:"dressDay",url:"#dress-for-the-weather"},
  {title:"How Old Are You?",tr:"Yaşı oku, pastaya mumları yerleştir!",type:"game",grades:[2],color:"#FFBAD1",art:"birthdayCake",url:"#how-old-are-you"},
  {title:"How Many?",tr:"Masadaki okul eşyalarını say, doğru sayıya dokun!",type:"game",grades:[2,3],color:"#FFE29B",art:"countpencils",url:"how-many.html"},
@@ -1786,7 +1787,7 @@ const artOf=c=>ART[c.art]||RAS["art-"+c.art]?`<svg class="art" viewBox="0 0 240 
 $("cards").innerHTML=CARDS.map((c,i)=>`<li data-i="${i}" style="--c:${esc(c.color)}"><${c.url?`a href="${esc(c.url)}"`:"button"} class="card" data-i="${i}"><div class="cover">${artOf(c)}</div><div class="txt"><h3>${esc(c.title)}</h3><p class="sub" lang="tr">${esc(c.tr)}</p><p class="meta">${icon(c.type)}<span>${ONE[c.type]}, grade${c.grades.length>1?"s "+c.grades[0]+"–"+c.grades[c.grades.length-1]:" "+c.grades[0]}</span></p></div></${c.url?"a":"button"}></li>`).join("");
 const search=$("findGame");
 const foldText=s=>s.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
-const words=CARDS.map(c=>foldText([c.title,c.tr,KIND[c.type][0],c.url].join(" ")));
+const words=CARDS.map(c=>foldText([c.title,c.tr,KIND[c.type][0],c.url,c.keywords||""].join(" ")));
 function show(move){
  const terms=foldText(search.value).split(/\s+/);
  let n=0;
