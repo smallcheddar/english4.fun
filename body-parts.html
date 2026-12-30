@@ -70,6 +70,7 @@ h1{font:700 clamp(25px,calc(3.05*var(--u)),53px)/1.15 var(--title);letter-spacin
 @keyframes pop{0%{transform:scale(.9)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
 .tray{position:relative;justify-self:center;align-self:end;width:min(95%,1490px);margin:clamp(7px,1.65vh,24px) auto max(env(safe-area-inset-bottom),clamp(10px,2.15vh,32px));background:linear-gradient(#fff,#f3f2ff);border-radius:clamp(16px,calc(2.25*var(--u)),36px);box-shadow:0 .32em 0 #b9cde1,0 13px 24px #2961793d;border:2px solid white;padding:clamp(8px,1.25vh,19px) clamp(12px,1.55vw,26px) clamp(13px,2.1vh,30px)}
 .guide{display:flex;align-items:center;justify-content:center;gap:.48em;font:700 clamp(14px,calc(1.27*var(--u)),22px)/1.25 var(--read);margin:0 0 clamp(8px,1.2vh,15px);text-align:center;color:#525379}
+.prompt{display:grid;align-items:center}.prompt>span{grid-area:1/1}.prompt>[aria-hidden]{visibility:hidden}
 .guide svg{color:var(--purple);width:1.15em}
 #pool{display:grid;gap:clamp(9px,1.22vw,22px);grid-template-columns:repeat(var(--num),minmax(0,1fr));margin:auto;max-width:calc(var(--num)*185px)}
 .place{position:relative;display:flex;align-items:center;justify-content:center;border-radius:.7em;background:#e5e8f7;box-shadow:inset 0 2px 4px #50699721;color:#8096bd;font-size:clamp(18px,calc(1.94*var(--u)),36px);height:2.16em}
@@ -112,6 +113,14 @@ h1{font:700 clamp(25px,calc(3.05*var(--u)),53px)/1.15 var(--title);letter-spacin
  #success{font-size:15px}.mainbtn,.whitebtn{padding:.3em .75em}.target:before{border-width:1px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@supports not (inset:0){
+ .sky,.sky:after,#lines,#targets,#success,#sparks{top:0;left:0;right:0;bottom:0}
+ .target:before{top:.17em;left:.17em;right:.17em;bottom:.17em}
+ .tool+.tool,.guide svg,.score svg,.idx,.mode+.mode,.logo svg{margin-right:.32em}
+ .tool+.tool,.mode+.mode{margin-right:0;margin-left:.3em}
+ #success>*{margin:.3em}
+ .target.near{background:#fff2b7;border-color:#ffb31e;box-shadow:0 .2em #ea9716}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -164,7 +173,7 @@ h1{font:700 clamp(25px,calc(3.05*var(--u)),53px)/1.15 var(--title);letter-spacin
 <div id="targets"></div>
 </section>
 <section class="tray" aria-label="Words">
-<p class="guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l8 18 3-7 7-3zM12 5V2m6 4 2-2m-3 13 4 4"/></svg><span lang="tr" id="guide">Kelimeyi sürükle ya da önce kelimeye, sonra kutuya dokun.</span></p>
+<p class="guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l8 18 3-7 7-3zM12 5V2m6 4 2-2m-3 13 4 4"/></svg><span class="prompt" lang="tr"><span id="guide">Kelimeyi sürükle ya da önce kelimeye, sonra kutuya dokun.</span><span aria-hidden="true">Kelimeyi sürükle ya da önce kelimeye, sonra kutuya dokun.</span></span></p>
 <div id="pool"></div>
 <div id="success" hidden><strong id="praise">Well done!</strong><button class="whitebtn" id="replay">Play again</button><button class="mainbtn" id="next"><span>My body</span><svg class="icon"><use href="#arrow"/></svg></button></div>
 </section>
@@ -338,10 +347,10 @@ async function match(d,t,tapped=false){
   const r=t.getBoundingClientRect();
   await glide(d,r.left+r.width/2,r.top+r.height/2,tapped?195:72,Math.min(.93,.88*r.width/d.width,.91*r.height/d.height));if(run!==serial)return;
   if(t.dataset.word===d.button.dataset.word){
-   const w=t.dataset.word;saved[mode].add(w);d.button.hidden=true;dispose(d);busy=null;
+   const w=t.dataset.word,focusNext=document.activeElement===d.button;saved[mode].add(w);d.button.hidden=true;dispose(d);busy=null;
    clearTimeout(feedbackTimer);$('guide').textContent=guide;
    fill(t);burst(t);$('live').textContent='Well done! '+w;score();layout();
-   if(!d.button.matches(':focus-visible')&&document.activeElement!==document.body)return;
+   if(!focusNext)return;
    if(!complete(mode))tray.querySelector('.word:not([hidden])')?.focus({preventScroll:true});
    return;
   }
@@ -385,7 +394,7 @@ function render(m){
  cancelMove();pick(null);mode=m;app.className='app '+mode;clearTimeout(feedbackTimer);
  $('guide').textContent=guide;
  for(const name of ['face','body'])$(name).setAttribute('aria-pressed',String(mode===name));
- targets.replaceChildren();tray.replaceChildren();
+ targets.innerHTML='';tray.innerHTML='';
  const list=PLAN[m];
  list.forEach(([word,x,y,side],i)=>{
    const b=document.createElement('button');b.className='target';b.dataset.word=word;
