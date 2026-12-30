@@ -150,6 +150,20 @@ main{grid-template: minmax(0,1fr) / minmax(0,1fr)}
 main{min-height:435px}
 .board{gap:1.7vh;padding-top:9vh}.actions{font-size:13px;margin-top:.25vh}.scene{height:9vh}
 }
+@supports not (aspect-ratio:1){
+ .pic:before{content:"";display:block;padding-top:55.86735%}
+ .mascot{width:16.94vh;max-width:24vw}
+ @media(max-aspect-ratio:1/1) and (min-height:521px){.choice .pic:before{padding-top:70.42%}}
+ @media(max-width:720px) and (min-height:521px){.choice .pic:before{padding-top:77.52%}}
+}
+@supports not (inset:0){
+ main:before{top:72%;left:0;right:0;bottom:0}
+ .board:before{top:calc(-.92*var(--edge));bottom:calc(-.92*var(--edge));left:calc(-.92*var(--edge));right:calc(-.92*var(--edge))}
+ .chalk{top:4%;left:1.5%}
+ .tool+.tool,.speech,#hint,.actions>*+*,.row>*+*,.logo span{margin-left:.5em}
+ nav .ic,.bell{margin-right:.4em}
+ .scene{margin-bottom:1.4vh}.actions{margin-top:2vh}
+}
 </style>
 </head>
 <body>
@@ -357,7 +371,7 @@ function choose(n,button){
 function makeChoices(){
   const n=target(),pair=n<8?n^1:({8:9,9:8,10:11,11:10})[n],other=shuffle(all.filter(k=>k!==n&&k!==pair));
   const answers=shuffle([n,pair,other[0],other[1]]);
-  $('choices').replaceChildren();
+  $('choices').innerHTML='';
   answers.forEach((k,i)=>{let b=document.createElement('button');b.className='choice';const letter='ABCD'[i];
     b.setAttribute('aria-label',letter+'. '+labels[k]);
     b.innerHTML=picture(k)+'<span class="tag">'+letter+'</span>';b.onclick=()=>choose(k,b);$('choices').appendChild(b)});
