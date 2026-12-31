@@ -185,7 +185,6 @@ html body{background:var(--paper)}
 }
 .card:focus-visible .play-icon,.card:active .play-icon{color:white;background:var(--violet)}
 .card:active{transform:translateY(2px)}
-.trip .fly img{object-fit:contain}
 .none{text-align:center;padding:44px 0}
 .none button{padding:12px 18px;color:white;background:var(--violet);border-radius:14px;margin-top:14px}
 footer.floor{background:var(--night);color:white}
