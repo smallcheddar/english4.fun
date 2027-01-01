@@ -7,12 +7,7 @@ g.html(`<style>
 .rainRoom button:focus-visible,.rainRoom [aria-pressed=true]{outline:.48cqw solid #32ffdb;outline-offset:-.48cqw;box-shadow:inset 0 0 1.5cqw #007870}
 .rainRoom .pill{top:3%;background:#fff1d6;box-shadow:0 .3cqw .3cqw #23150470;padding:.55cqw 1.3cqw}
 .rainRoom img{position:absolute;pointer-events:none;max-width:none}
-.rainRoom .drops{position:absolute;inset:0 69% 35% 0;overflow:hidden}
-.drops i{position:absolute;width:1.5px;height:10%;background:linear-gradient(transparent,#deefff99);animation:drip .9s linear infinite}
-@keyframes drip{from{transform:translate(3cqw,-5cqw)}to{transform:translate(-3cqw,40cqw)}}
-@media(prefers-reduced-motion:reduce){.drops i{display:none}}
 </style><div class="rainWrap"><div class="rainRoom">
-<div class="drops">${Array.from({length:48},(_,i)=>'<i style="left:'+i*2+'%;animation-delay:-'+(i*i%83)/91+'s"></i>').join('')}</div>
 <div style="position:absolute;left:34%;top:90%;width:17%;height:4%;border-radius:50%;background:#31190688;filter:blur(.55cqw)"></div>
 <img class="kid" src="girl0.webp" alt="Mia" style="width:22%;top:15%;left:30%">
 <img hidden class="shoes" alt="" style="left:37%;width:11.4%;height:17.5%;bottom:7.5%">
