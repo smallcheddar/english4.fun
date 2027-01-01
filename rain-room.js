@@ -15,11 +15,11 @@ g.html(`<style>
 <div class="drops">${Array.from({length:48},(_,i)=>'<i style="left:'+i*2+'%;animation-delay:-'+(i*i%83)/91+'s"></i>').join('')}</div>
 <div style="position:absolute;left:34%;top:90%;width:17%;height:4%;border-radius:50%;background:#31190688;filter:blur(.55cqw)"></div>
 <img class="kid" src="girl0.webp" alt="Mia" style="width:22%;top:15%;left:30%">
-<img hidden class="shoes" alt="" style="left:36.9%;width:10.5%;bottom:7.5%">
+<img hidden class="shoes" alt="" style="left:37%;width:11.4%;height:17.5%;bottom:7.5%">
 <img hidden class="extra" alt="">
 <button class="pill more" style="left:2%">‹ Mia & Leo</button>
 <button class="pill listen" style="left:66%;transform:translateX(-100%);white-space:nowrap" aria-live="polite">▶ It’s rainy!</button>
-${names.map((n,i)=>'<button aria-label="'+n+'" class="wear" aria-pressed="false" style="width:13%;height:24%;left:'+(68+i%2*13.5)+'%;top:'+(10+Math.floor(i/2)*24.3)+'%"></button>').join('')}
+${names.map((n,i)=>'<button aria-label="'+n+'" class="wear" aria-pressed="false" style="width:13%;height:23%;left:'+(68+i%2*13.5)+'%;top:'+(10+Math.floor(i/2)*23.8)+'%"></button>').join('')}
 <button class="verify" aria-label="Check" style="inset:83% 6% 5% 69%"></button>
 </div></div>`);
 const q=s=>g.$('.rainRoom .'+s),buttons=g.$$('.rainRoom .wear'),pick=[-1,-1,-1],msg=q('listen');
@@ -35,7 +35,7 @@ if(feet>=0)q('shoes').src='item'+(feet-2)+'.webp';
 q('extra').hidden=extra<0;
 if(extra>=0){
 q('extra').src='item'+(extra-2)+'.webp';
-q('extra').style.cssText=extra===4?'width:28%;left:25%;top:17%;transform:rotate(-34deg);transform-origin:46% 91%':'width:14%;left:35%;top:5%';
+q('extra').style.cssText=extra===4?'width:28%;left:25%;top:17%;transform:rotate(-49deg);transform-origin:46% 91%':'width:14%;left:35%;top:5%';
 }
 }
 buttons.forEach((b,i)=>b.onclick=()=>{
