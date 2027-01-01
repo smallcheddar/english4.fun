@@ -28,9 +28,11 @@ msg.onclick=()=>g.say(msg.textContent.replace('▶ ',''));
 function paint(){
 buttons.forEach((b,i)=>b.setAttribute('aria-pressed',pick.includes(i)));
 const [top,feet,extra]=pick;
-q('kid').src='girl'+(top+1)+'.webp';
+
 // Each outfit has a different horizontal offset in its 512px sprite.
-q('kid').style.left=(42.5-[313,293,274][top+1]*22/512)+'%';
+const kid=q('kid'),src='girl'+(top+1)+'.webp';
+kid.onload=()=>{if(kid.naturalWidth && kid.currentSrc.endsWith('/'+src))kid.style.left=(42.5-[313,293,274][top+1]*22/512)+'%'};
+kid.src=src;
 q('kid').style.clipPath=feet===2?'inset(0 0 21.5% 0)':'none';
 q('boots').hidden=feet!==2;
 q('shoes').hidden=feet!==3;
