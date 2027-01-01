@@ -10,7 +10,7 @@ g.html(`<style>
 </style><div class="rainWrap"><div class="rainRoom">
 <div style="position:absolute;left:34%;top:90%;width:17%;height:4%;border-radius:50%;background:#31190688;filter:blur(.55cqw)"></div>
 <div class="bodyFit" style="position:absolute;left:31.5%;top:15%;width:22%;aspect-ratio:1/2;pointer-events:none">
-<img class="kid" src="girl0.webp" alt="Mia" style="width:100%;top:0;left:-11.13%">
+<img class="kid" src="mia-fit0.webp" alt="Mia" style="width:100%;top:0;left:-11.13%">
 </div>
 <div hidden class="boots" style="position:absolute;left:36.82%;width:11.36%;top:74.55%;height:17.8%;pointer-events:none;filter:drop-shadow(0 .18cqw .13cqw #28170870)">
 <img src="item0.webp" alt="" style="width:95.5%;height:100%;left:0;clip-path:polygon(0 0,14% 0,14% 4%,18% 6%,25% 7%,34% 7.4%,43% 6.6%,48% 4%,48% 0,50% 0,50% 100%,0 100%)">
@@ -18,7 +18,7 @@ g.html(`<style>
 </div>
 <img hidden class="shoes" src="sandals-fit.webp" alt="" style="left:35.58%;width:13.75%;top:80.97%">
 <img hidden class="sunhat" src="hat-fit.webp" alt="" style="left:28.41%;width:23.203125%;top:14.47%">
-<img hidden class="umbrella" src="umbrella-fit.webp" alt="" style="left:21.25%;width:22.5%;top:27.3%">
+<img hidden class="umbrella" src="umbrella-fit.webp" alt="" style="left:21.25%;width:22.5%;top:27.3%;transform-origin:73% 81%;transform:rotate(-11deg)">
 <button class="pill more" style="left:2%">‹ Mia & Leo</button>
 <button class="pill listen" style="left:66%;transform:translateX(-100%);white-space:nowrap" aria-live="polite">▶ It’s rainy!</button>
 ${names.map((n,i)=>'<button aria-label="'+n+'" class="wear" aria-pressed="false" style="width:13%;height:23%;left:'+(68+i%2*13.5)+'%;top:'+(10+Math.floor(i/2)*23.8)+'%"></button>').join('')}
@@ -33,7 +33,7 @@ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',pick.includes(i)));
 const [top,feet,extra]=pick;
 
 // Each outfit has a different horizontal offset in its 512px sprite.
-const kid=q('kid'),src='girl'+(top+1)+'.webp';
+const kid=q('kid'),src='mia-fit'+(top+1)+'.webp';
 kid.onload=()=>{if(kid.naturalWidth && kid.currentSrc.endsWith('/'+src))kid.style.left=(256-[313,293,274][top+1])*100/512+'%'};
 kid.src=src;
 // Crop the original figure at the neck, wrist and cuffs only when replaced.
