@@ -9,7 +9,11 @@ g.html(`<style>
 .rainRoom img{position:absolute;pointer-events:none;max-width:none}
 </style><div class="rainWrap"><div class="rainRoom">
 <div style="position:absolute;left:34%;top:90%;width:17%;height:4%;border-radius:50%;background:#31190688;filter:blur(.55cqw)"></div>
-<img class="kid" src="girl0.webp" alt="Mia" style="width:22%;top:15%;left:30%">
+<img class="kid" src="girl0.webp" alt="Mia" style="width:22%;top:15%;left:29.05%">
+<div hidden class="boots" style="position:absolute;left:36.82%;width:11.36%;top:74.55%;height:17.8%;pointer-events:none;filter:drop-shadow(0 .18cqw .13cqw #28170870)">
+<img src="item0.webp" alt="" style="width:95.5%;height:100%;left:0;clip-path:polygon(0 0,14% 0,14% 4%,18% 6%,25% 7%,34% 7.4%,43% 6.6%,48% 4%,48% 0,50% 0,50% 100%,0 100%)">
+<img src="item0.webp" alt="" style="width:95.5%;height:100%;right:0;clip-path:polygon(50% 0,52% 0,52% 4%,57% 6.6%,66% 7.4%,75% 7%,82% 6%,86% 4%,86% 0,100% 0,100% 100%,50% 100%)">
+</div>
 <img hidden class="shoes" alt="" style="left:37%;width:11.4%;height:17.5%;bottom:7.5%">
 <img hidden class="extra" alt="">
 <button class="pill more" style="left:2%">‹ Mia & Leo</button>
@@ -25,8 +29,12 @@ function paint(){
 buttons.forEach((b,i)=>b.setAttribute('aria-pressed',pick.includes(i)));
 const [top,feet,extra]=pick;
 q('kid').src='girl'+(top+1)+'.webp';
-q('shoes').hidden=feet<0;
-if(feet>=0)q('shoes').src='item'+(feet-2)+'.webp';
+// Each outfit has a different horizontal offset in its 512px sprite.
+q('kid').style.left=(42.5-[313,293,274][top+1]*22/512)+'%';
+q('kid').style.clipPath=feet===2?'inset(0 0 21.5% 0)':'none';
+q('boots').hidden=feet!==2;
+q('shoes').hidden=feet!==3;
+if(feet===3)q('shoes').src='item1.webp';
 q('extra').hidden=extra<0;
 if(extra>=0){
 q('extra').src='item'+(extra-2)+'.webp';
