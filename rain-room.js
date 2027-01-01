@@ -9,13 +9,16 @@ g.html(`<style>
 .rainRoom img{position:absolute;pointer-events:none;max-width:none}
 </style><div class="rainWrap"><div class="rainRoom">
 <div style="position:absolute;left:34%;top:90%;width:17%;height:4%;border-radius:50%;background:#31190688;filter:blur(.55cqw)"></div>
-<img class="kid" src="girl0.webp" alt="Mia" style="width:22%;top:15%;left:29.05%">
+<div class="bodyFit" style="position:absolute;left:31.5%;top:15%;width:22%;aspect-ratio:1/2;pointer-events:none">
+<img class="kid" src="girl0.webp" alt="Mia" style="width:100%;top:0;left:-11.13%">
+</div>
 <div hidden class="boots" style="position:absolute;left:36.82%;width:11.36%;top:74.55%;height:17.8%;pointer-events:none;filter:drop-shadow(0 .18cqw .13cqw #28170870)">
 <img src="item0.webp" alt="" style="width:95.5%;height:100%;left:0;clip-path:polygon(0 0,14% 0,14% 4%,18% 6%,25% 7%,34% 7.4%,43% 6.6%,48% 4%,48% 0,50% 0,50% 100%,0 100%)">
 <img src="item0.webp" alt="" style="width:95.5%;height:100%;right:0;clip-path:polygon(50% 0,52% 0,52% 4%,57% 6.6%,66% 7.4%,75% 7%,82% 6%,86% 4%,86% 0,100% 0,100% 100%,50% 100%)">
 </div>
-<img hidden class="shoes" alt="" style="left:37%;width:11.4%;height:17.5%;bottom:7.5%">
-<img hidden class="extra" alt="">
+<img hidden class="shoes" src="sandals-fit.webp" alt="" style="left:35.58%;width:13.75%;top:80.97%">
+<img hidden class="sunhat" src="hat-fit.webp" alt="" style="left:28.41%;width:23.203125%;top:14.47%">
+<img hidden class="umbrella" src="umbrella-fit.webp" alt="" style="left:21.25%;width:22.5%;top:27.3%">
 <button class="pill more" style="left:2%">‹ Mia & Leo</button>
 <button class="pill listen" style="left:66%;transform:translateX(-100%);white-space:nowrap" aria-live="polite">▶ It’s rainy!</button>
 ${names.map((n,i)=>'<button aria-label="'+n+'" class="wear" aria-pressed="false" style="width:13%;height:23%;left:'+(68+i%2*13.5)+'%;top:'+(10+Math.floor(i/2)*23.8)+'%"></button>').join('')}
@@ -31,17 +34,18 @@ const [top,feet,extra]=pick;
 
 // Each outfit has a different horizontal offset in its 512px sprite.
 const kid=q('kid'),src='girl'+(top+1)+'.webp';
-kid.onload=()=>{if(kid.naturalWidth && kid.currentSrc.endsWith('/'+src))kid.style.left=(42.5-[313,293,274][top+1]*22/512)+'%'};
+kid.onload=()=>{if(kid.naturalWidth && kid.currentSrc.endsWith('/'+src))kid.style.left=(256-[313,293,274][top+1])*100/512+'%'};
 kid.src=src;
-q('kid').style.clipPath=feet===2?'inset(0 0 21.5% 0)':'none';
+// Crop the original figure at the neck, wrist and cuffs only when replaced.
+const head=extra===5?[[0,319],[158,319],[172,285],[182,244],[330,244],[343,278],[512,278]]:[[0,0],[512,0]];
+const bottom=feet===2?804:feet===3?875:1024;
+const arm=extra===4?[[0,648],[167,648],[167,588],[0,588]]:[];
+const points=[...head,[512,bottom],[0,bottom],...arm];
+q('bodyFit').style.clipPath='polygon('+points.map(([x,y])=>x/5.12+'% '+y/10.24+'%').join(',')+')';
 q('boots').hidden=feet!==2;
 q('shoes').hidden=feet!==3;
-if(feet===3)q('shoes').src='item1.webp';
-q('extra').hidden=extra<0;
-if(extra>=0){
-q('extra').src='item'+(extra-2)+'.webp';
-q('extra').style.cssText=extra===4?'width:28%;left:25%;top:17%;transform:rotate(-49deg);transform-origin:46% 91%':'width:14%;left:35%;top:5%';
-}
+q('sunhat').hidden=extra!==5;
+q('umbrella').hidden=extra!==4;
 }
 buttons.forEach((b,i)=>b.onclick=()=>{
 if(done)return;
